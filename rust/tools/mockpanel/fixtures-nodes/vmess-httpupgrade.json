@@ -1,0 +1,1 @@
+{"protocol":"vmess","listen_ip":"0.0.0.0","server_port":20003,"routes":[],"base_config":{"push_interval":"60","pull_interval":60.0,"device_online_min_traffic":100,"node_report_min_traffic":10},"tls":0,"tls_settings":{},"network":"httpupgrade","network_settings":{"path":"/up","host":"h.example.com"}}

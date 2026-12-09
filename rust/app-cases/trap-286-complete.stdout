@@ -1,0 +1,7 @@
+--config	config file path
+-c	config file path
+--help	help for server
+-h	help for server
+--watch	watch file path change
+-w	watch file path change
+:4

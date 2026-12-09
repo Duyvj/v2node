@@ -1,0 +1,4 @@
+--help	help for bash
+-h	help for bash
+--no-descriptions	disable completion descriptions
+:4

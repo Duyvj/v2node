@@ -1,0 +1,3 @@
+Error: unknown command "a\x01\nb" for "v2node"
+Run 'v2node --help' for usage.
+time="[..]" level=error msg="Execute command failed" err="unknown command \"a\\x01\\nb\" for \"v2node\""

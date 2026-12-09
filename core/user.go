@@ -10,6 +10,7 @@ import (
 	panel "github.com/wyx2685/v2node/api/v2board"
 	"github.com/wyx2685/v2node/common/counter"
 	"github.com/wyx2685/v2node/common/format"
+	"github.com/wyx2685/v2node/core/app/dispatcher"
 	"github.com/xtls/xray-core/common/protocol"
 	"github.com/xtls/xray-core/common/serial"
 	"github.com/xtls/xray-core/infra/conf"
@@ -62,7 +63,11 @@ func (vc *V2Core) DelUsers(users []panel.UserInfo, tag string, _ *panel.NodeInfo
 			tc := v.(*counter.TrafficCounter)
 			tc.Delete(user)
 		}
-		vc.dispatcher.RemoveUserLinks(user)
+		if v, ok := vc.dispatcher.LinkManagers.Load(user); ok {
+			lm := v.(*dispatcher.LinkManager)
+			lm.CloseAll()
+			vc.dispatcher.LinkManagers.Delete(user)
+		}
 	}
 	return nil
 }
@@ -75,19 +80,18 @@ func (vc *V2Core) GetUserTrafficSlice(tag string, mintraffic int) ([]panel.UserT
 		c := v.(*counter.TrafficCounter)
 		c.Counters.Range(func(key, value interface{}) bool {
 			email := key.(string)
-			uid := vc.users.uidMap[email]
-			if uid == 0 {
-				c.Delete(email)
-				return true
-			}
 			traffic := value.(*counter.TrafficStorage)
 			up := traffic.UpCounter.Load()
 			down := traffic.DownCounter.Load()
 			if up+down > int64(mintraffic*1000) {
 				traffic.UpCounter.Store(0)
 				traffic.DownCounter.Store(0)
+				if vc.users.uidMap[email] == 0 {
+					c.Delete(email)
+					return true
+				}
 				trafficSlice = append(trafficSlice, panel.UserTraffic{
-					UID:      uid,
+					UID:      vc.users.uidMap[email],
 					Upload:   up,
 					Download: down,
 				})

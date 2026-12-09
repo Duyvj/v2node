@@ -1,0 +1,28 @@
+level=error msg=Open log file failed, using stdout instead err=open /nonexistent/dir/v2node.log: no such file or directory
+Failed to write to log: invalid argument
+Failed to write to log: invalid argument
+panic: (*logrus.Entry) 0x3562168c9420
+
+goroutine 1 [running]:
+github.com/sirupsen/logrus.(*Entry).log(0x3562168c92d0, 0x0, 0x1, {0x275d225, 0x19})
+	github.com/sirupsen/logrus@v1.10.2/entry.go:353 +0x3e5
+github.com/sirupsen/logrus.(*Entry).logArgs(0x3562168c92d0, 0x0, 0x1, {0x356216939970?, 0x4318350?, 0x3562169d1400?})
+	github.com/sirupsen/logrus@v1.10.2/entry.go:286 +0x47
+github.com/sirupsen/logrus.(*Entry).Panic(...)
+	github.com/sirupsen/logrus@v1.10.2/entry.go:444
+github.com/wyx2685/v2node/core.getCore(0x4e3fd38?, {0x3562169825e8?, 0x4e7db20?, 0x4e7e058?})
+	github.com/wyx2685/v2node/core/core.go:126 +0x558
+github.com/wyx2685/v2node/core.(*V2Core).Start(0x35621645d900, {0x3562169825e8?, 0x356216939ba0?, 0x1?})
+	github.com/wyx2685/v2node/core/core.go:57 +0xa8
+github.com/wyx2685/v2node/cmd.serverHandle(0x356216528c00?, {0x35621681d2f0?, 0x4?, 0x2715674?})
+	github.com/wyx2685/v2node/cmd/server.go:94 +0x4d6
+github.com/spf13/cobra.(*Command).execute(0x4e48a80, {0x35621681d290, 0x3, 0x3})
+	github.com/spf13/cobra@v1.10.2/command.go:1019 +0xb23
+github.com/spf13/cobra.(*Command).ExecuteC(0x4e49038)
+	github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+github.com/spf13/cobra.(*Command).Execute(...)
+	github.com/spf13/cobra@v1.10.2/command.go:1071
+github.com/wyx2685/v2node/cmd.Run()
+	github.com/wyx2685/v2node/cmd/cmd.go:14 +0x1a
+main.main()
+	github.com/wyx2685/v2node/main.go:8 +0xf

@@ -1,0 +1,5 @@
+Xray 26.10.31 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64)
+A unified platform for anti-censorship.
+[Info] infra/conf/serial: Reading config: &{Name:/root/v2node-ref/rust/tools/mockpanel/run2/client.json Format:json}
+[Warning] core: Xray 26.10.31 started
+from tcp:127.0.0.1:47804 accepted tcp:www.example.com:443

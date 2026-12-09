@@ -1,0 +1,2 @@
+self.cer 644
+self.key 644

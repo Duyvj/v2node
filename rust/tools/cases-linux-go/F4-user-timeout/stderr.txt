@@ -1,0 +1,16 @@
+level=info msg=Got nodes info from server
+level=info msg=Xray Core Version: 26.10.31
+level=info msg=Added 3 new users tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start monitor node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start report node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Nodes started
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+2026/12/09 09:49:15.012109 WARN RESTY Get "http://127.0.0.1:18080/api/v1/server/UniProxy/user?node_id=50&node_type=v2node&token=test-token-123": context deadline exceeded (Client.Timeout exceeded while awaiting headers), Attempt 1
+2026/12/09 09:49:20.112896 WARN RESTY Get "http://127.0.0.1:18080/api/v1/server/UniProxy/user?node_id=50&node_type=v2node&token=test-token-123": context deadline exceeded (Client.Timeout exceeded while awaiting headers), Attempt 2
+2026/12/09 09:49:20.112940 ERROR RESTY Get "http://127.0.0.1:18080/api/v1/server/UniProxy/user?node_id=50&node_type=v2node&token=test-token-123": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+level=error msg=Get "http://127.0.0.1:18080/api/v1/server/UniProxy/user?node_id=50&node_type=v2node&token=test-token-123": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=收到退出信号，正在关闭程序...

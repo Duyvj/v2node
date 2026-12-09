@@ -1,22 +1,44 @@
-# v2node
-A v2board backend base on moddified xray-core.
-一个基于修改版xray内核的V2board节点服务端。
+# v2node (Rust)
 
-**注意： 本项目需要搭配[修改版V2board](https://github.com/wyx2685/v2board)**
+Bản viết lại bằng Rust của [wyx2685/v2node](https://github.com/wyx2685/v2node), node backend cho panel V2board (bản sửa của wyx2685).
+A Rust port of wyx2685/v2node, the V2board node backend. Same config file, same command line, same panel API.
 
-## 软件安装
+## Cấu trúc
 
-### 一键安装
+| Thành phần | Ngôn ngữ | Việc |
+|---|---|---|
+| `v2node` (`rust/app`) | Rust | dòng lệnh, đọc config (JSON/YAML/TOML/env), log, nói chuyện với panel, đồng bộ user, báo traffic và thiết bị online, tự nạp lại config, giám sát `v2node-core` |
+| `v2node-core` (`rust/core`) | Go | lõi xray đã sửa, giới hạn tốc độ/thiết bị, dựng inbound, xin/gia hạn chứng chỉ SSL (lego), dùng nguyên code gốc |
 
+Hai chương trình nói chuyện qua Unix socket nội bộ. Vẫn chỉ một dịch vụ systemd `v2node`; `v2node` tự bật `v2node-core`, và nếu lõi chết thì thoát theo để systemd khởi động lại, giống bản gốc.
+
+Mọi chức năng, khóa config, lệnh và request gửi panel giống bản gốc; bằng chứng nằm trong `rust/` (`DECISIONS.md`, `HANDOFF.md`, bộ mẫu ghi từ bản Go trong `rust/tools/cases-linux-go/`).
+
+## Cài lên node đang chạy v2node (Linux x86_64)
+
+Tải `v2node` và `v2node-core` ở mục Releases, rồi:
+
+```bash
+mkdir -p /root/v2node-backup && cp -a /usr/local/v2node /etc/v2node /etc/systemd/system/v2node.service /root/v2node-backup/
+install -m 755 v2node v2node-core /usr/local/v2node/
+systemctl restart v2node
 ```
-wget -N https://raw.githubusercontent.com/Duyvj/v2node/main/script/install.sh && bash install.sh
+
+Quay lại bản cũ: `cp -a /root/v2node-backup/v2node/v2node /usr/local/v2node/v2node && rm -f /usr/local/v2node/v2node-core && systemctl restart v2node`.
+
+Config vẫn ở `/etc/v2node/config.json`, như bản gốc.
+
+## Build
+
+```bash
+# v2node-core (Go >= 1.25)
+CGO_ENABLED=0 GOEXPERIMENT=jsonv2 go build -trimpath -ldflags "-s -w" -o v2node-core ./rust/core
+# v2node (Rust, static)
+cd rust/app && cargo build --release --target x86_64-unknown-linux-musl
 ```
 
-## 构建
-``` bash
-GOEXPERIMENT=jsonv2 go build -v -o build_assets/v2node -trimpath -ldflags "-X 'github.com/wyx2685/v2node/cmd.version=$version' -s -w -buildid="
-```
+Đặt `v2node-core` cạnh `v2node` (hoặc chỉ đường bằng biến `V2NODE_CORE`).
 
-## Stars 增长记录
+## Giấy phép
 
-[![Stargazers over time](https://starchart.cc/Duyvj/v2node.svg?variant=adaptive)](https://starchart.cc/Duyvj/v2node)
+MPL-2.0, như bản gốc (`LICENSE`). README gốc: `README.upstream.md`.

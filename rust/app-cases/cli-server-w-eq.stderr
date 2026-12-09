@@ -1,0 +1,10 @@
+Error: unknown shorthand flag: '=' in -=
+Usage:
+  v2node server [flags]
+
+Flags:
+  -c, --config string   config file path (default "/etc/v2node/config.json")
+  -h, --help            help for server
+  -w, --watch           watch file path change (default true)
+
+time="[..]" level=error msg="Execute command failed" err="unknown shorthand flag: '=' in -="

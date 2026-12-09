@@ -1,0 +1,149 @@
+{"name": "version", "args": ["version"]}
+{"name": "no-args", "args": []}
+{"name": "help", "args": ["--help"]}
+{"name": "help-short", "args": ["-h"]}
+{"name": "server-help", "args": ["server", "--help"]}
+{"name": "unknown-command", "args": ["start"]}
+{"name": "server-extra-arg", "args": ["server", "extra"]}
+{"name": "server-unknown-flag", "args": ["server", "--port", "1"]}
+{"name": "server-missing-config", "args": ["server", "-c", "nope.json", "-w=false"]}
+{"name": "server-malformed-json", "args": ["server", "-c", "bad.json", "-w=false"], "files": {"bad.json": "{\"Log\": {"}}
+{"name": "server-empty-json", "args": ["server", "-c", "empty.json", "-w=false"], "files": {"empty.json": ""}}
+{"name": "server-no-ext", "args": ["server", "-c", "config", "-w=false"], "files": {"config": "{\"Nodes\": []}"}}
+{"name": "server-panel-unreachable", "args": ["server", "-c", "c.json", "-w=false"], "files": {"c.json": "{\"Log\": {\"Level\": \"debug\"}, \"Nodes\": [{\"ApiHost\": \"http://127.0.0.1:9\", \"NodeID\": 7, \"ApiKey\": \"k\", \"Timeout\": 1, \"RetryCount\": 0}]}"}}
+{"name": "server-lowercase-keys", "args": ["server", "-c", "c.json", "-w=false"], "files": {"c.json": "{\"log\": {\"level\": \"error\"}, \"nodes\": [{\"apihost\": \"http://127.0.0.1:9\", \"nodeid\": 7, \"apikey\": \"k\", \"timeout\": 1, \"retrycount\": 0}]}"}}
+{"name": "server-yaml", "args": ["server", "-c", "c.yaml", "-w=false"], "files": {"c.yaml": "Log:\n  Level: warning\nNodes:\n  - ApiHost: http://127.0.0.1:9\n    NodeID: 8\n    ApiKey: k\n    Timeout: 1\n    RetryCount: 0\n"}}
+{"name": "server-toml", "args": ["server", "-c", "c.toml", "-w=false"], "files": {"c.toml": "[Log]\nLevel = \"info\"\n[[Nodes]]\nApiHost = \"http://127.0.0.1:9\"\nNodeID = 9\nApiKey = \"k\"\nTimeout = 1\nRetryCount = 0\n"}}
+{"name": "server-bad-type", "args": ["server", "-c", "c.json", "-w=false"], "files": {"c.json": "{\"Nodes\": [{\"ApiHost\": \"http://127.0.0.1:9\", \"NodeID\": \"abc\", \"ApiKey\": \"k\"}]}"}}
+{"name": "server-string-number", "args": ["server", "-c", "c.json", "-w=false"], "files": {"c.json": "{\"Log\": {\"Level\": \"info\"}, \"Nodes\": [{\"ApiHost\": \"http://127.0.0.1:9\", \"NodeID\": \"12\", \"ApiKey\": \"k\", \"Timeout\": \"1\", \"RetryCount\": 0}]}"}}
+{"name": "server-log-to-file", "args": ["server", "-c", "c.json", "-w=false"], "files": {"c.json": "{\"Log\": {\"Level\": \"info\", \"Output\": \"v2node.log\"}, \"Nodes\": [{\"ApiHost\": \"http://127.0.0.1:9\", \"NodeID\": 3, \"ApiKey\": \"k\", \"Timeout\": 1, \"RetryCount\": 0}]}"}}
+{"name": "cli-h-before-server", "args": ["-h", "server"]}
+{"name": "cli-help-version-flag", "args": ["--help", "version"]}
+{"name": "cli-help-foo-bar", "args": ["help", "foo", "bar"]}
+{"name": "cli-help-backquote", "args": ["help", "a`b", "t\tx"]}
+{"name": "cli-help-server", "args": ["help", "server"]}
+{"name": "cli-help-help", "args": ["help", "help"]}
+{"name": "cli-help-complete", "args": ["help", "__complete"]}
+{"name": "cli-help-completion-bash", "args": ["help", "completion", "bash"]}
+{"name": "cli-help-dash-h", "args": ["help", "-h"]}
+{"name": "cli-suggest-serve", "args": ["serve"]}
+{"name": "cli-suggest-Server", "args": ["Server"]}
+{"name": "cli-suggest-s", "args": ["s"]}
+{"name": "cli-suggest-vers", "args": ["vers"]}
+{"name": "cli-suggest-c", "args": ["c"]}
+{"name": "cli-suggest-hel", "args": ["hel"]}
+{"name": "cli-unknown-unicode", "args": ["héllo wörld"]}
+{"name": "cli-unknown-nbsp", "args": ["a\u00a0b"]}
+{"name": "cli-unknown-zwj", "args": ["a\u200db"]}
+{"name": "cli-unknown-ctrl", "args": ["a\u0001\nb"]}
+{"name": "cli-root-version-flag", "args": ["--version"]}
+{"name": "cli-root-w", "args": ["-w"]}
+{"name": "cli-dashdash-server", "args": ["--", "server"]}
+{"name": "cli-empty-arg", "args": [""]}
+{"name": "cli-flag-before-sub", "args": ["-c", "nope.json", "server"]}
+{"name": "cli-server-w-false", "args": ["server", "-w", "false"]}
+{"name": "cli-server-w-maybe", "args": ["server", "-w=maybe"]}
+{"name": "cli-server-watch-maybe", "args": ["server", "--watch=maybe"]}
+{"name": "cli-server-help-maybe", "args": ["server", "--help=maybe"]}
+{"name": "cli-server-c-missing", "args": ["server", "-c"]}
+{"name": "cli-server-config-missing", "args": ["server", "--config"]}
+{"name": "cli-server-triple-dash", "args": ["server", "---x"]}
+{"name": "cli-server-eq-flag", "args": ["server", "--=x"]}
+{"name": "cli-server-dash", "args": ["server", "-"]}
+{"name": "cli-server-dashdash-foo", "args": ["server", "--", "foo"]}
+{"name": "cli-server-wx", "args": ["server", "-wx"]}
+{"name": "cli-server-w-eq", "args": ["server", "-w="]}
+{"name": "cli-server-bogus-help", "args": ["server", "--bogus", "--help"]}
+{"name": "cli-server-help-bogus", "args": ["server", "--help", "--bogus"]}
+{"name": "cli-server-hc", "args": ["server", "-hc", "x"]}
+{"name": "cli-server-CONFIG", "args": ["server", "--CONFIG", "x"]}
+{"name": "cli-server-unicode-short", "args": ["server", "-\u00e9"]}
+{"name": "cli-version-extra", "args": ["version", "extra", "--", "x"]}
+{"name": "cli-version-x", "args": ["version", "-x"]}
+{"name": "cli-version-help-false", "args": ["version", "--help=false"]}
+{"name": "cli-completion", "args": ["completion"]}
+{"name": "cli-completion-nosh", "args": ["completion", "nosh"]}
+{"name": "cli-completion-x-bash", "args": ["completion", "-x", "bash"]}
+{"name": "cli-completion-bash", "args": ["completion", "bash"]}
+{"name": "cli-completion-bash-nodesc", "args": ["completion", "bash", "--no-descriptions"]}
+{"name": "cli-completion-zsh", "args": ["completion", "zsh"]}
+{"name": "cli-completion-fish-nodesc", "args": ["completion", "fish", "--no-descriptions=true"]}
+{"name": "cli-completion-powershell", "args": ["completion", "powershell", "--no-descriptions=false"]}
+{"name": "cli-completion-bash-extra", "args": ["completion", "bash", "extra"]}
+{"name": "cli-completion-zsh-help", "args": ["completion", "zsh", "-h"]}
+{"name": "cli-complete-noargs", "args": ["__complete"]}
+{"name": "cli-complete-nodesc-noargs", "args": ["__completeNoDesc"]}
+{"name": "cli-complete-server-flags", "args": ["__complete", "server", "-"]}
+{"name": "cli-complete-empty", "args": ["__complete", ""]}
+{"name": "cli-complete-nodesc-s", "args": ["__completeNoDesc", "s"]}
+{"args":["__complete",""],"name":"cc-root-empty"}
+{"args":["__complete","s"],"name":"cc-s"}
+{"args":["__completeNoDesc","s"],"name":"cc-nodesc-s2"}
+{"args":["__complete","server","-"],"name":"cc-server-dash"}
+{"args":["__complete","server","--"],"name":"cc-server-dd"}
+{"args":["__complete","server","--c"],"name":"cc-server-dc"}
+{"args":["__complete","server","-c",""],"name":"cc-server-c-val"}
+{"args":["__complete","server","--config",""],"name":"cc-server-config-val"}
+{"args":["__complete","server","--config="],"name":"cc-server-config-eq"}
+{"args":["__complete","server","-w",""],"name":"cc-server-w-val"}
+{"args":["__complete","server",""],"name":"cc-server-empty"}
+{"args":["__complete","version",""],"name":"cc-version-empty"}
+{"args":["__complete","version","--"],"name":"cc-version-dd"}
+{"args":["__complete","help",""],"name":"cc-help-empty"}
+{"args":["__complete","help","s"],"name":"cc-help-s"}
+{"args":["__complete","completion",""],"name":"cc-completion-empty"}
+{"args":["__complete","completion","b"],"name":"cc-completion-b"}
+{"args":["__complete","completion","bash",""],"name":"cc-bash-empty"}
+{"args":["__complete","completion","bash","-"],"name":"cc-bash-dash"}
+{"args":["__complete","completion","zsh","--no"],"name":"cc-zsh-no"}
+{"args":["__complete","x",""],"name":"cc-x"}
+{"args":["__complete","-"],"name":"cc-dash"}
+{"args":["__complete","--"],"name":"cc-dd"}
+{"args":["__complete","-h",""],"name":"cc-h-empty"}
+{"args":["__complete","server","--unknown",""],"name":"cc-server-unknown"}
+{"args":["__complete","server","a","b",""],"name":"cc-server-ab"}
+{"args":["__complete","__complete",""],"name":"cc-complete-empty2"}
+{"args":["__complete","serv"],"name":"cc-serv"}
+{"args":["__complete","completion","powershell",""],"name":"cc-ps-empty"}
+{"args":["__complete","help","completion",""],"name":"cc-help-completion"}
+{"args":["__completeNoDesc","server","-"],"name":"cc-nodesc-server-dash"}
+{"args":["__complete","__complete","-"],"name":"cc-complete-dash"}
+{"args":["__complete","help","-"],"name":"cc-help-dash"}
+{"args":["__complete","completion","-"],"name":"cc-completion-dash"}
+{"args":["__complete","server","-c","x","-"],"name":"cc-server-cx-dash"}
+{"args":["__complete","server","-w","-"],"name":"cc-server-w-dash"}
+{"args":["__complete","server","--watch=false","-"],"name":"cc-server-watchfalse-dash"}
+{"args":["__complete","-c"],"name":"cc-c"}
+{"args":["__complete","server","-cw"],"name":"cc-server-cw"}
+{"args":["__complete","server","-c="],"name":"cc-server-c-eq"}
+{"args":["__complete","server","--c="],"name":"cc-server-dc-eq"}
+{"args":["__complete","server","--config=x"],"name":"cc-server-config-x"}
+{"args":["__complete","server","--zz="],"name":"cc-server-zz-eq"}
+{"args":["__complete","server","--zz",""],"name":"cc-server-zz"}
+{"args":["__complete","server","--","-"],"name":"cc-server-dd-dash"}
+{"args":["__complete","server","x","-"],"name":"cc-server-x-dash"}
+{"args":["__complete","version","x"],"name":"cc-version-x"}
+{"args":["__complete","help","server",""],"name":"cc-help-server"}
+{"args":["__complete","help","server","-"],"name":"cc-help-server-dash"}
+{"args":["__complete","help","x",""],"name":"cc-help-x"}
+{"args":["__complete","completion","bash","--no-descriptions","-"],"name":"cc-bash-nodesc-dash"}
+{"args":["__complete","-="],"name":"cc-dash-eq"}
+{"args":["__complete","server","-h=false",""],"name":"cc-server-hfalse"}
+{"args":["__complete","server","--help",""],"name":"cc-server-help"}
+{"args":["__complete","server","-w=bad",""],"name":"cc-server-wbad"}
+{"args":["__complete","server","-c"],"name":"cc-server-c"}
+{"args":["__complete","",""],"name":"cc-empty-empty"}
+{"args":["__complete","zzz"],"name":"cc-zzz"}
+{"args":["__complete","server","-c","x",""],"name":"cc-server-cx-empty"}
+{"args":["__complete","-h=x",""],"name":"cc-hx"}
+{"args":["__complete","x","y"],"name":"cc-xy"}
+{"args":["__complete","help","help",""],"name":"cc-help-help"}
+{"args":["__complete","completion","bash","x",""],"name":"cc-bash-x"}
+{"args":["__complete","server","--="],"name":"cc-ddeq"}
+{"args":["__complete","server","-w","-c",""],"name":"cc-server-w-eq-c"}
+{"args":["__complete","server","-x",""],"name":"cc-flag-after-x"}
+{"args":["__complete","s\nx"],"name":"cc-nl"}
+{"args":["__complete","s"],"env":{"V2NODE_COMPLETION_DESCRIPTIONS":"false"},"name":"cc-env-false"}
+{"args":["__complete","s"],"env":{"COBRA_COMPLETION_DESCRIPTIONS":"0"},"name":"cc-env-cobra0"}
+{"args":["__complete","s"],"env":{"COBRA_COMPLETION_DESCRIPTIONS":"0","V2NODE_COMPLETION_DESCRIPTIONS":"bad"},"name":"cc-env-bad-cobra0"}
+{"args":["__completeNoDesc","s"],"env":{"V2NODE_COMPLETION_DESCRIPTIONS":"1"},"name":"cc-env-nodesc-true"}

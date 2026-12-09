@@ -1,0 +1,2 @@
+[Debug] [Error] Error while parsing flags from args [héllo wörld --no-descriptions]: unknown flag: --no-descriptions
+Completion ended with directive: ShellCompDirectiveDefault

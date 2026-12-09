@@ -1,0 +1,1 @@
+{"Log": {"Level": "info"}, "Nodes": [{"ApiHost": "http://127.0.0.1:9", "NodeID": "12", "ApiKey": "k", "Timeout": "1", "RetryCount": 0}]}

@@ -1,0 +1,1 @@
+level=error msg=Load config file failed err=read config file error: While parsing config: unexpected end of JSON input

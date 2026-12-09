@@ -1,0 +1,36 @@
+level=info msg=Got nodes info from server
+level=info msg=Xray Core Version: 26.10.31
+level=info msg=Added 3 new users tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start monitor node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start report node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Nodes started
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+2026/12/09 11:23:09 config file changed, reloading...
+2026/12/09 11:23:09 reload config error: read config file error: While parsing config: unexpected end of JSON input
+2026/12/09 11:23:09 reload config success
+level=info msg=收到重启信号，正在重新加载配置...
+level=warning msg=Task nodeInfoMonitor stopped
+level=warning msg=Task reportUserTrafficTask stopped
+level=panic msg=重启失败 err=read config file error: While parsing config: unexpected end of JSON input
+panic: (*logrus.Entry) 0x2f720388d180
+
+goroutine 1 [running]:
+github.com/sirupsen/logrus.(*Entry).log(0x2f720388d110, 0x0, 0x1, {0x272d261, 0xc})
+	github.com/sirupsen/logrus@v1.10.2/entry.go:353 +0x3e5
+github.com/sirupsen/logrus.(*Entry).logArgs(0x2f720388d110, 0x0, 0x1, {0x2f7203a2db40?, 0x4318a90?, 0x2f72035c2960?})
+	github.com/sirupsen/logrus@v1.10.2/entry.go:286 +0x47
+github.com/sirupsen/logrus.(*Entry).Panic(...)
+	github.com/sirupsen/logrus@v1.10.2/entry.go:444
+github.com/wyx2685/v2node/cmd.serverHandle(0x2f720342ec00?, {0x2f72037dd2f0?, 0x4?, 0x2715674?})
+	github.com/wyx2685/v2node/cmd/server.go:134 +0x88e
+github.com/spf13/cobra.(*Command).execute(0x4e48a80, {0x2f72037dd290, 0x3, 0x3})
+	github.com/spf13/cobra@v1.10.2/command.go:1019 +0xb23
+github.com/spf13/cobra.(*Command).ExecuteC(0x4e49038)
+	github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+github.com/spf13/cobra.(*Command).Execute(...)
+	github.com/spf13/cobra@v1.10.2/command.go:1071
+github.com/wyx2685/v2node/cmd.Run()
+	github.com/wyx2685/v2node/cmd/cmd.go:14 +0x1a
+main.main()
+	github.com/wyx2685/v2node/main.go:8 +0xf

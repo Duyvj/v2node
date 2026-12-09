@@ -1,0 +1,12 @@
+v2node TempVersion (A V2board backend based on modified xray-core) 
+[Debug] app/log: Logger started
+[Info] app/dns: DNS: created localhost client
+[Warning] core: Xray 26.10.31 started
+[Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:20001
+[Info] transport/internet/tcp: listening tcp on 127.0.0.1:20001
+[Debug] app/log: Logger closing
+[Debug] app/log: Logger started
+[Info] app/dns: DNS: created localhost client
+[Warning] core: Xray 26.10.31 started
+[Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:20002
+[Info] transport/internet/tcp: listening tcp on 127.0.0.1:20002

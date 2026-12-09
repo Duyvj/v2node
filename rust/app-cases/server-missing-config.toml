@@ -1,0 +1,4 @@
+bin.name = "v2node"
+args = ["server", "-c", "nope.json", "-w=false"]
+status.code = 0
+fs.sandbox = true

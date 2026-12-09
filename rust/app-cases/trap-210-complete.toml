@@ -1,0 +1,5 @@
+bin.name = "v2node"
+args = ["__complete", "héllo wörld"]
+env.add.V2NODE_COMPLETION_DESCRIPTIONS = "false"
+status.code = 0
+fs.sandbox = true

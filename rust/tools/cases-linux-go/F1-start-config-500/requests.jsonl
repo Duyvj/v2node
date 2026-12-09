@@ -1,0 +1,1 @@
+{"seq":1,"t_ms":821,"scenario":"basic","method":"GET","path":"/api/v2/server/config","query":{"node_id":"50","node_type":"v2node","token":"test-token-123"},"headers":{"Accept-Encoding":"gzip","If-None-Match":"","User-Agent":"v2node go-resty/2.17.2 (https://github.com/go-resty/resty)"},"status":500,"injected":true}

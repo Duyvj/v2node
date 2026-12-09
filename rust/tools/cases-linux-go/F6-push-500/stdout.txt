@@ -1,0 +1,19 @@
+v2node TempVersion (A V2board backend based on modified xray-core) 
+[Debug] app/log: Logger started
+[Info] app/dns: DNS: created localhost client
+[Warning] core: Xray 26.10.31 started
+[Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:20001
+[Info] transport/internet/tcp: listening tcp on 127.0.0.1:20001
+[Info] [2255293505] proxy/vless/inbound: firstLen = 555
+[Info] [2255293505] proxy/vless/inbound: received request for tcp:www.example.com:443
+[Info] [2255293505] core/app/dispatcher: sniffed domain: www.example.com
+[Info] [2255293505] core/app/dispatcher: default route for tcp:www.example.com:443
+[Debug] app/dns: domain www.example.com will use DNS in order: [localhost]
+[Info] app/dns: Localhost got answer: www.example.com -> [104.20.23.154 172.66.147.243]
+[Info] [2255293505] transport/internet/tcp: dialing TCP to tcp:www.example.com:443
+[Debug] app/dns: domain www.example.com will use DNS in order: [localhost]
+[Info] app/dns: Localhost got answer: www.example.com -> [104.20.23.154 172.66.147.243]
+[Info] [2255293505] transport/internet: replace destination with tcp:172.66.147.243:443
+[Debug] [2255293505] transport/internet: dialing to tcp:172.66.147.243:443
+[Info] [2255293505] proxy/freedom: connection opened to tcp:www.example.com:443, local endpoint 172.30.122.136:52776, remote endpoint 172.66.147.243:443
+[Debug] [2255293505] proxy: CopyRawConn (maybe) readv

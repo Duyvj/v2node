@@ -1,0 +1,4 @@
+level=info msg=Got nodes info from server
+level=info msg=Xray Core Version: 26.10.31
+level=info msg=Nodes started
+level=info msg=收到退出信号，正在关闭程序...

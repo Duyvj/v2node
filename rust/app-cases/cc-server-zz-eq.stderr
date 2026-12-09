@@ -1,0 +1,2 @@
+[Debug] [Error] Subcommand 'server' does not support flag 'zz'
+Completion ended with directive: ShellCompDirectiveDefault

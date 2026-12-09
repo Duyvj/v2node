@@ -1,0 +1,4 @@
+{
+  "Log": { "Level": "debug", "Output": "/root/cases-go-new/F13-log-file/v2node.log", "Access": "none" },
+  "Nodes": [ { "ApiHost": "http://127.0.0.1:18080", "NodeID": 50, "ApiKey": "test-token-123", "Timeout": 5 } ]
+}

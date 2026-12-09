@@ -1,0 +1,112 @@
+{"name": "full.json", "text": "{\n  \"Log\": {\"Level\": \"warning\", \"Output\": \"\", \"Access\": \"none\"},\n  \"Nodes\": [\n    {\"ApiHost\": \"https://panel.example.com\", \"NodeID\": 50, \"ApiKey\": \"secret\", \"Timeout\": 30},\n    {\"ApiHost\": \"https://panel.example.com\", \"NodeID\": 51, \"ApiKey\": \"secret\", \"Timeout\": 15, \"RetryCount\": 3}\n  ],\n  \"PprofPort\": 6060\n}\n"}
+{"name": "empty.json", "text": ""}
+{"name": "ws.json", "text": "  \n\t"}
+{"name": "trunc.json", "text": "{\"a\":1"}
+{"name": "trailing-comma.json", "text": "{\"a\":1,}"}
+{"name": "bare-key.json", "text": "{a:1}"}
+{"name": "after-top.json", "text": "{\"a\":1} x"}
+{"name": "two-values.json", "text": "{\"a\":1}{}"}
+{"name": "bad-literal.json", "text": "{\"a\": tru}"}
+{"name": "newline-in-string.json", "text": "{\"a\":\"x\ny\"}"}
+{"name": "leading-zero.json", "text": "{\"a\":01}"}
+{"name": "bad-escape.json", "text": "{\"a\":\"\\x\"}"}
+{"name": "comment.json", "text": "// c\n{}"}
+{"name": "bom.json", "text": "\ufeff{}"}
+{"name": "missing-colon.json", "text": "{\"a\" 1}"}
+{"name": "array-garbage.json", "text": "{\"a\":[1 2]}"}
+{"name": "neg-garbage.json", "text": "{\"a\":-x}"}
+{"name": "top-array.json", "text": "[]"}
+{"name": "top-string.json", "text": "\"x\""}
+{"name": "top-number.json", "text": "1"}
+{"name": "top-null.json", "text": "null"}
+{"name": "big-number.json", "text": "{\"Nodes\":[{\"NodeID\":1e400}]}"}
+{"name": "lower-keys.json", "text": "{\"log\":{\"level\":\"debug\",\"output\":\"x.log\",\"access\":\"a.log\"},\"nodes\":[{\"apihost\":\"h\",\"nodeid\":7,\"apikey\":\"k\",\"timeout\":5,\"retrycount\":2}],\"pprofport\":1}"}
+{"name": "upper-keys.json", "text": "{\"LOG\":{\"LEVEL\":\"error\"},\"NODES\":[{\"APIHOST\":\"h\",\"NODEID\":8}],\"PPROFPORT\":2}"}
+{"name": "collision-a.json", "text": "{\"PprofPort\":1,\"pprofport\":2}"}
+{"name": "collision-b.json", "text": "{\"pprofport\":2,\"PprofPort\":1}"}
+{"name": "dup-exact.json", "text": "{\"PprofPort\":1,\"PprofPort\":2}"}
+{"name": "dotted.json", "text": "{\"Log.Level\":\"dotted\"}"}
+{"name": "dotted-vs-nested.json", "text": "{\"Log\":{\"Level\":\"nested\",\"Output\":\"o\"},\"Log.Level\":\"dotted\"}"}
+{"name": "unknown-keys.json", "text": "{\"Api_Host\":\"x\",\"Extra\":{\"a\":[1,2]},\"Nodes\":[{\"Api_Host\":\"x\",\"api-host\":\"y\",\"Key\":\"k\",\"APIHost\":\"z\",\"NodeID\":1}]}"}
+{"name": "kelvin.json", "text": "{\"Nodes\":[{\"Api\u212aey\":\"kelvin\",\"NODE\u0130D\":9}],\"Log\":{\"Acce\u017fs\":\"longs\"}}"}
+{"name": "ok-ints.json", "text": "{\"Nodes\":[{\"NodeID\":\"12\"},{\"NodeID\":\"0x1F\"},{\"NodeID\":\"0X1f\"},{\"NodeID\":\"0o17\"},{\"NodeID\":\"017\"},{\"NodeID\":\"0b101\"},{\"NodeID\":\"1_000\"},{\"NodeID\":\"+5\"},{\"NodeID\":\"-5\"},{\"NodeID\":\"\"},{\"NodeID\":\"9223372036854775807\"},{\"NodeID\":true},{\"NodeID\":false},{\"NodeID\":1.9},{\"NodeID\":-1.9},{\"NodeID\":1e20},{\"NodeID\":-1e20},{\"NodeID\":9007199254740993},{\"NodeID\":-7},{\"NodeID\":null},{\"NodeID\":\"-0x10\"},{\"NodeID\":\"0_17\"},{\"NodeID\":\"-9223372036854775808\"}]}"}
+{"name": "bad-ints.json", "text": "{\"Nodes\":[{\"NodeID\":\"abc\"},{\"NodeID\":\" 12\"},{\"NodeID\":\"12 \"},{\"NodeID\":\"1.5\"},{\"NodeID\":\"1e3\"},{\"NodeID\":\"_1\"},{\"NodeID\":\"\u0661\u0662\"},{\"NodeID\":\"15s\"},{\"NodeID\":\"99999999999999999999\"},{\"NodeID\":{\"a\":1}},{\"NodeID\":{}},{\"NodeID\":[1]},{\"NodeID\":[]},{\"NodeID\":\"1__0\"},{\"NodeID\":\"0x\"},{\"NodeID\":\"1_\"},{\"NodeID\":\"--1\"},{\"NodeID\":\"9223372036854775808\"}]}"}
+{"name": "ok-strings.json", "text": "{\"Nodes\":[{\"ApiKey\":123},{\"ApiKey\":1.5},{\"ApiKey\":1e21},{\"ApiKey\":-0.0},{\"ApiKey\":1e-7},{\"ApiKey\":12345678901234567890},{\"ApiKey\":true},{\"ApiKey\":false},{\"ApiKey\":\"  spaced  \"},{\"ApiKey\":null},{\"ApiKey\":0.1},{\"ApiKey\":100},{\"ApiKey\":-123.456e2}]}"}
+{"name": "bad-strings.json", "text": "{\"Log\":{\"Level\":[\"a\"]},\"Nodes\":[{\"ApiKey\":[\"a\"]},{\"ApiHost\":{\"a\":1}}]}"}
+{"name": "mixed-errors.json", "text": "{\"PprofPort\":\"x\",\"Log\":{\"Level\":[],\"Access\":{}},\"Nodes\":[{\"NodeID\":\"x\",\"ApiKey\":[],\"Timeout\":\"y\",\"RetryCount\":\"z\"},{\"NodeID\":\"q\"}]}"}
+{"name": "nodes-null.json", "text": "{\"Nodes\":null}"}
+{"name": "nodes-empty-map.json", "text": "{\"Nodes\":{}}"}
+{"name": "nodes-absent.json", "text": "{}"}
+{"name": "nodes-empty-array.json", "text": "{\"Nodes\":[]}"}
+{"name": "nodes-empty-string.json", "text": "{\"Nodes\":\"\"}"}
+{"name": "nodes-null-elem.json", "text": "{\"Nodes\":[null]}"}
+{"name": "nodes-empty-elem.json", "text": "{\"Nodes\":[{}]}"}
+{"name": "nodes-map.json", "text": "{\"Nodes\":{\"NodeID\":4,\"ApiHost\":\"h\"}}"}
+{"name": "nodes-map-nulls.json", "text": "{\"Nodes\":{\"NodeID\":null}}"}
+{"name": "nodes-string.json", "text": "{\"Nodes\":\"abc\"}"}
+{"name": "nodes-csv.json", "text": "{\"Nodes\":\"a,b\"}"}
+{"name": "nodes-number.json", "text": "{\"Nodes\":5}"}
+{"name": "nodes-numbers.json", "text": "{\"Nodes\":[1,2]}"}
+{"name": "nodes-nested-array.json", "text": "{\"Nodes\":[[]]}"}
+{"name": "nodes-bool.json", "text": "{\"Nodes\":true}"}
+{"name": "log-string.json", "text": "{\"Log\":\"debug\"}"}
+{"name": "log-array.json", "text": "{\"Log\":[]}"}
+{"name": "log-number.json", "text": "{\"Log\":5}"}
+{"name": "log-weak.json", "text": "{\"Log\":{\"Level\":5,\"Output\":true,\"Access\":[]}}"}
+{"name": "log-weak-ok.json", "text": "{\"Log\":{\"Level\":5,\"Output\":true}}"}
+{"name": "log-empty-strings.json", "text": "{\"Log\":{\"Level\":\"\",\"Access\":\"\"}}"}
+{"name": "log-null.json", "text": "{\"Log\":null}"}
+{"name": "log-empty.json", "text": "{\"Log\":{}}"}
+{"name": "log-null-leaves.json", "text": "{\"Log\":{\"Level\":null,\"Output\":null}}"}
+{"name": "pprof-null.json", "text": "{\"PprofPort\":null}"}
+{"name": "retry.json", "text": "{\"Nodes\":[{\"RetryCount\":0},{\"RetryCount\":-3},{\"RetryCount\":2.7},{\"RetryCount\":null},{},{\"RetryCount\":\"4\"},{\"RetryCount\":true}]}"}
+{"name": "nested-null-in-array.json", "text": "{\"Nodes\":[{\"NodeID\":1,\"ApiHost\":null,\"Extra\":{}}]}"}
+{"name": "unicode-values.json", "text": "{\"Nodes\":[{\"ApiHost\":\"h\u00e9llo \u65e5\u672c \ud83d\udc4d\",\"ApiKey\":\"tab\\tquote\\\"\"}]}"}
+{"name": "escapes.json", "text": "{\"Nodes\":[{\"ApiKey\":\"\\u0041\\u00e9\\ud83d\\ude00\\/\\b\\f\\n\\r\\t\"}]}"}
+{"name": "lone-surrogate.json", "text": "{\"Nodes\":[{\"ApiKey\":\"\\ud800x\"}]}"}
+{"name": "deep.json", "text": "{\"Log\":{\"Level\":{\"x\":1}}}"}
+{"name": "full.yaml", "text": "Log:\n  Level: debug\n  Output: \"\"\n  Access: none\nNodes:\n  - ApiHost: https://panel.example.com\n    NodeID: 50\n    ApiKey: secret\n    Timeout: 30\n  - ApiHost: https://panel.example.com\n    NodeID: 51\n    ApiKey: \"123\"\n    RetryCount: 0\nPprofPort: 6060\n"}
+{"name": "full.yml", "text": "Log: {Level: info}\nNodes: [{ApiHost: h, NodeID: 1, ApiKey: k}]\n"}
+{"name": "empty.yaml", "text": ""}
+{"name": "tilde.yaml", "text": "~"}
+{"name": "comment-only.yaml", "text": "# nothing\n"}
+{"name": "bom.yaml", "text": "\ufeffPprofPort: 3\n"}
+{"name": "scalar.yaml", "text": "abc"}
+{"name": "seq.yaml", "text": "- a"}
+{"name": "unclosed.yaml", "text": "a: [1"}
+{"name": "dup.yaml", "text": "a: 1\na: 2"}
+{"name": "tab.yaml", "text": "a:\n\tb: 1"}
+{"name": "ints.yaml", "text": "Nodes:\n  - NodeID: 0x1F\n  - NodeID: 017\n  - NodeID: 1_000\n  - NodeID: 1.9\n  - NodeID: true\n  - NodeID: 0o17\n  - NodeID: 0b101\n  - NodeID: -42\n  - NodeID: \"12\"\n  - NodeID: 18446744073709551615\n  - NodeID: 9223372036854775808\n  - NodeID: .inf\n  - NodeID: -.inf\n  - NodeID: False\n  - NodeID: 1e3\n  - NodeID: +7\n"}
+{"name": "yes.yaml", "text": "Nodes:\n  - NodeID: yes\n"}
+{"name": "strings.yaml", "text": "Nodes:\n  - ApiKey: 012\n  - ApiKey: 0o17\n  - ApiKey: 1e3\n  - ApiKey: on\n  - ApiKey: 'single'\n  - ApiKey: \"dq\\tx\"\n  - ApiKey: plain words here\n  - ApiKey: null\n  - ApiKey: ~\n  - ApiKey:\n  - ApiKey: 0.10\n  - ApiKey: .5\n  - ApiKey: 1.0\n  - ApiKey: TRUE\n  - ApiKey: |\n      block\n      text\n  - ApiKey: >\n      folded\n      text\n"}
+{"name": "date.yaml", "text": "Nodes:\n  - ApiKey: 2024-01-01\n"}
+{"name": "anchors.yaml", "text": "base: &b\n  ApiHost: h\n  ApiKey: k\nNodes:\n  - <<: *b\n    NodeID: 1\n  - *b\n"}
+{"name": "yaml-nested-null.yaml", "text": "Log:\n  Level:\nNodes:\n  -\n  - NodeID: 3\n"}
+{"name": "yaml-int-key.yaml", "text": "Nodes:\n  - 1: x\n    NodeID: 2\n"}
+{"name": "full.toml", "text": "PprofPort = 6060\n\n[Log]\nLevel = \"debug\"\nOutput = \"\"\nAccess = \"none\"\n\n[[Nodes]]\nApiHost = \"https://panel.example.com\"\nNodeID = 50\nApiKey = \"secret\"\nTimeout = 30\n\n[[Nodes]]\nApiHost = \"h\"\nNodeID = 51\nApiKey = \"k\"\nRetryCount = 2\n"}
+{"name": "empty.toml", "text": ""}
+{"name": "incomplete.toml", "text": "a = "}
+{"name": "dup.toml", "text": "a=1\na=2"}
+{"name": "unclosed.toml", "text": "[x"}
+{"name": "bigint.toml", "text": "a = 99999999999999999999"}
+{"name": "values.toml", "text": "[[Nodes]]\nNodeID = \"12\"\nApiKey = 0x1F\n[[Nodes]]\nNodeID = 1.9\nApiKey = 1.5\n[[Nodes]]\nNodeID = true\nApiKey = false\n"}
+{"name": "dates.toml", "text": "[[Nodes]]\nApiKey = 1979-05-27\n[[Nodes]]\nApiKey = 1979-05-27T07:32:00Z\n[[Nodes]]\nApiKey = 1979-05-27T07:32:00\n[[Nodes]]\nApiKey = 07:32:00\n"}
+{"name": "replace.toml", "text": "[Log]\nLevel = \"debug\"\n[log]\nAccess = \"x\"\n"}
+{"name": "upper.JSON", "text": "{}"}
+{"name": "mixed.Json", "text": "{}"}
+{"name": "noext", "text": "{}"}
+{"name": "dot.", "text": "{}"}
+{"name": "a.txt", "text": "{}"}
+{"name": "a.ini", "text": "[x]\na=1\n"}
+{"name": "a.hcl", "text": "a = 1\n"}
+{"name": "a.properties", "text": "a=1\n"}
+{"name": "a.props", "text": "a=1\n"}
+{"name": "a.prop", "text": "a=1\n"}
+{"name": "a.tfvars", "text": "a = 1\n"}
+{"name": ".json", "text": "{\"PprofPort\":9}"}
+{"name": "a.tar.json", "text": "{\"PprofPort\":10}"}
+{"name": "a.env", "text": "PPROFPORT=6060\n"}
+{"name": "b.env", "text": "LOG=x\n"}
+{"name": "c.dotenv", "text": "# comment\nexport PPROFPORT=\"7\"\nLOG.LEVEL='debug'\n"}
+{"name": "dir.json", "dir": true}
+{"name": "dirnoext", "dir": true}

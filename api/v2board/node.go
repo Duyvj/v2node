@@ -153,12 +153,17 @@ func (c *Client) GetNodeInfo(ctx context.Context) (node *NodeInfo, err error) {
 	} else {
 		return nil, fmt.Errorf("received nil response")
 	}
+	return BuildNodeInfo(r.Body(), c.APIHost, c.NodeId)
+}
+
+// BuildNodeInfo decodes a config response body (split out of GetNodeInfo for v2node-core).
+func BuildNodeInfo(body []byte, apiHost string, nodeID int) (node *NodeInfo, err error) {
 	node = &NodeInfo{
-		Id: c.NodeId,
+		Id: nodeID,
 	}
 	// parse protocol params
 	cm := &CommonNode{}
-	err = json.Unmarshal(r.Body(), cm)
+	err = json.Unmarshal(body, cm)
 	if err != nil {
 		return nil, fmt.Errorf("decode node params error: %s", err)
 	}
@@ -172,14 +177,14 @@ func (c *Client) GetNodeInfo(ctx context.Context) (node *NodeInfo, err error) {
 	default:
 		return nil, fmt.Errorf("unsupport protocol: %s", cm.Protocol)
 	}
-	node.Tag = fmt.Sprintf("[%s]-%s:%d", c.APIHost, node.Type, node.Id)
+	node.Tag = fmt.Sprintf("[%s]-%s:%d", apiHost, node.Type, node.Id)
 	cf := cm.TlsSettings.CertFile
 	kf := cm.TlsSettings.KeyFile
 	if cf == "" {
-		cf = filepath.Join("/etc/v2node/", cm.Protocol+strconv.Itoa(c.NodeId)+".cer")
+		cf = filepath.Join("/etc/v2node/", cm.Protocol+strconv.Itoa(nodeID)+".cer")
 	}
 	if kf == "" {
-		kf = filepath.Join("/etc/v2node/", cm.Protocol+strconv.Itoa(c.NodeId)+".key")
+		kf = filepath.Join("/etc/v2node/", cm.Protocol+strconv.Itoa(nodeID)+".key")
 	}
 	cm.CertInfo = &CertInfo{
 		CertMode:         cm.TlsSettings.CertMode,

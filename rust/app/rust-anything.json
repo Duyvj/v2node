@@ -1,0 +1,10 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "v2node",
+  "commands": [
+    "server",
+    "start",
+    "version"
+  ],
+  "units": []
+}

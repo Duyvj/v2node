@@ -1,0 +1,5 @@
+completion	Generate the autocompletion script for the specified shell
+help	Help about any command
+server	Run v2node server
+version	Print version info
+:4

@@ -1,0 +1,6 @@
+bin.name = "v2node"
+args = ["__complete", """
+s
+x"""]
+status.code = 0
+fs.sandbox = true

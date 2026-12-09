@@ -1,0 +1,1 @@
+{"log": {"level": "error"}, "nodes": [{"apihost": "http://127.0.0.1:9", "nodeid": 7, "apikey": "k", "timeout": 1, "retrycount": 0}]}

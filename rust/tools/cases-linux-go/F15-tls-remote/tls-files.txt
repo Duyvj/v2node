@@ -1,0 +1,2 @@
+remote.cer 644
+remote.key 600

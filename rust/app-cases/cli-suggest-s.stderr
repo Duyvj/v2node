@@ -1,0 +1,7 @@
+Error: unknown command "s" for "v2node"
+
+Did you mean this?
+	server
+
+Run 'v2node --help' for usage.
+time="[..]" level=error msg="Execute command failed" err="unknown command \"s\" for \"v2node\"\n\nDid you mean this?\n\tserver\n"

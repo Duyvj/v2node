@@ -1,0 +1,2 @@
+[Debug] [Error] Error while parsing flags from args [-h=x]: invalid argument "x" for "-h, --help" flag: strconv.ParseBool: parsing "x": invalid syntax
+Completion ended with directive: ShellCompDirectiveDefault

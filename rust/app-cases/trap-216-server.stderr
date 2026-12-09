@@ -1,0 +1,1 @@
+level=error msg=Load config file failed err=open config file error: open 日本語: no such file or directory

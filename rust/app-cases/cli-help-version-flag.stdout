@@ -1,0 +1,13 @@
+Usage:
+  v2node [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  server      Run v2node server
+  version     Print version info
+
+Flags:
+  -h, --help   help for v2node
+
+Use "v2node [command] --help" for more information about a command.

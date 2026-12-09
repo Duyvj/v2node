@@ -1,0 +1,9 @@
+Error: unknown command "extra" for "v2node completion bash"
+Usage:
+  v2node completion bash
+
+Flags:
+  -h, --help              help for bash
+      --no-descriptions   disable completion descriptions
+
+time="[..]" level=error msg="Execute command failed" err="unknown command \"extra\" for \"v2node completion bash\""

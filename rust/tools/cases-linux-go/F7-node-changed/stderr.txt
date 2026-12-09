@@ -1,0 +1,20 @@
+level=info msg=Got nodes info from server
+level=info msg=Xray Core Version: 26.10.31
+level=info msg=Added 3 new users tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start monitor node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start report node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Nodes started
+level=error msg=Got new node info, reload tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=收到重启信号，正在重新加载配置...
+level=warning msg=Task nodeInfoMonitor stopped
+level=warning msg=Task reportUserTrafficTask stopped
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Xray Core Version: 26.10.31
+level=info msg=Added 3 new users tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start monitor node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start report node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=重启成功
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=收到退出信号，正在关闭程序...

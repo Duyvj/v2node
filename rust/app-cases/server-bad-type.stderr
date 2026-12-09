@@ -1,0 +1,3 @@
+level=error msg=Load config file failed err=unmarshal config error: decoding failed due to the following error(s):
+
+'Nodes[0].NodeID' cannot parse value as 'int': strconv.ParseInt: invalid syntax

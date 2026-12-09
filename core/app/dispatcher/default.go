@@ -100,15 +100,13 @@ func (r *cachedReader) Interrupt() {
 
 // DefaultDispatcher is a default implementation of Dispatcher.
 type DefaultDispatcher struct {
-	ohm           outbound.Manager
-	router        routing.Router
-	policy        policy.Manager
-	stats         stats.Manager
-	fdns          dns.FakeDNSEngine
-	Counter       sync.Map
-	LinkManagers  sync.Map // map[string]*LinkManager
-	linkManagerMu sync.RWMutex
-	closed        bool
+	ohm          outbound.Manager
+	router       routing.Router
+	policy       policy.Manager
+	stats        stats.Manager
+	fdns         dns.FakeDNSEngine
+	Counter      sync.Map
+	LinkManagers sync.Map // map[string]*LinkManager
 }
 
 func init() {
@@ -146,83 +144,9 @@ func (*DefaultDispatcher) Start() error {
 }
 
 // Close implements common.Closable.
-func (d *DefaultDispatcher) Close() error {
-	d.linkManagerMu.Lock()
-	d.closed = true
-	d.LinkManagers.Range(func(key, value interface{}) bool {
-		value.(*LinkManager).CloseAll()
-		d.LinkManagers.Delete(key)
-		return true
-	})
-	d.Counter.Range(func(key, _ interface{}) bool {
-		d.Counter.Delete(key)
-		return true
-	})
-	d.linkManagerMu.Unlock()
-	return nil
-}
+func (*DefaultDispatcher) Close() error { return nil }
 
-func (d *DefaultDispatcher) trackLink(email string, writer *ManagedWriter, reader buf.Reader) bool {
-	d.linkManagerMu.RLock()
-	defer d.linkManagerMu.RUnlock()
-	if d.closed {
-		return false
-	}
-	value, ok := d.LinkManagers.Load(email)
-	if !ok {
-		manager := newLinkManager()
-		manager.onEmpty = func() { d.dropLinkManager(email, manager) }
-		value, _ = d.LinkManagers.LoadOrStore(email, manager)
-	}
-	manager := value.(*LinkManager)
-	writer.manager = manager
-	return manager.AddLink(writer, reader)
-}
-
-func (d *DefaultDispatcher) dropLinkManager(email string, manager *LinkManager) {
-	d.linkManagerMu.Lock()
-	if manager.isEmpty() {
-		d.LinkManagers.CompareAndDelete(email, manager)
-	}
-	d.linkManagerMu.Unlock()
-}
-
-// RemoveUserLinks closes active links and releases the user's link manager.
-func (d *DefaultDispatcher) RemoveUserLinks(email string) {
-	d.linkManagerMu.Lock()
-	if value, ok := d.LinkManagers.Load(email); ok {
-		value.(*LinkManager).CloseAll()
-		d.LinkManagers.Delete(email)
-	}
-	d.linkManagerMu.Unlock()
-}
-
-func (d *DefaultDispatcher) getTrafficCounter(tag string) (*counter.TrafficCounter, bool) {
-	d.linkManagerMu.RLock()
-	if d.closed {
-		d.linkManagerMu.RUnlock()
-		return nil, false
-	}
-	if value, ok := d.Counter.Load(tag); ok {
-		d.linkManagerMu.RUnlock()
-		return value.(*counter.TrafficCounter), true
-	}
-	d.linkManagerMu.RUnlock()
-
-	d.linkManagerMu.Lock()
-	defer d.linkManagerMu.Unlock()
-	if d.closed {
-		return nil, false
-	}
-	if value, ok := d.Counter.Load(tag); ok {
-		return value.(*counter.TrafficCounter), true
-	}
-	t := counter.NewTrafficCounter()
-	value, _ := d.Counter.LoadOrStore(tag, t)
-	return value.(*counter.TrafficCounter), true
-}
-
-func (d *DefaultDispatcher) getLink(ctx context.Context) (*transport.Link, *transport.Link, func(), error) {
+func (d *DefaultDispatcher) getLink(ctx context.Context) (*transport.Link, *transport.Link, *limiter.Limiter, error) {
 	opt := pipe.OptionsFromContext(ctx)
 	uplinkReader, uplinkWriter := pipe.New(opt...)
 	downlinkReader, downlinkWriter := pipe.New(opt...)
@@ -243,9 +167,10 @@ func (d *DefaultDispatcher) getLink(ctx context.Context) (*transport.Link, *tran
 		user = sessionInbound.User
 	}
 
-	release := func() {}
+	var limit *limiter.Limiter
+	var err error
 	if user != nil && len(user.Email) > 0 {
-		limit, err := limiter.GetLimiter(sessionInbound.Tag)
+		limit, err = limiter.GetLimiter(sessionInbound.Tag)
 		if err != nil {
 			errors.LogInfo(ctx, "get limiter ", sessionInbound.Tag, " error: ", err)
 			common.Close(outboundLink.Writer)
@@ -266,22 +191,32 @@ func (d *DefaultDispatcher) getLink(ctx context.Context) (*transport.Link, *tran
 			common.Interrupt(inboundLink.Reader)
 			return nil, nil, nil, errors.New("Limited ", user.Email, " by conn or ip")
 		}
-		managedWriter := &ManagedWriter{writer: uplinkWriter}
-		inboundLink.Writer = managedWriter
-		if !d.trackLink(user.Email, managedWriter, outboundLink.Reader) {
-			closeLinkPair(inboundLink, outboundLink)
-			return nil, nil, nil, errors.New("user links are closed")
+		var lm *LinkManager
+		if lmloaded, ok := d.LinkManagers.Load(user.Email); !ok {
+			lm = &LinkManager{
+				links: make(map[*ManagedWriter]buf.Reader),
+			}
+			d.LinkManagers.Store(user.Email, lm)
+		} else {
+			lm = lmloaded.(*LinkManager)
 		}
-		release = func() { managedWriter.manager.RemoveWriter(managedWriter) }
+		managedWriter := &ManagedWriter{
+			writer:  uplinkWriter,
+			manager: lm,
+		}
+		lm.AddLink(managedWriter, outboundLink.Reader)
+		inboundLink.Writer = managedWriter
 		if w != nil {
 			sessionInbound.CanSpliceCopy = 3
 			inboundLink.Writer = rate.NewRateLimitWriter(inboundLink.Writer, w)
 			outboundLink.Writer = rate.NewRateLimitWriter(outboundLink.Writer, w)
 		}
-		t, ok := d.getTrafficCounter(sessionInbound.Tag)
-		if !ok {
-			closeLinkPair(inboundLink, outboundLink)
-			return nil, nil, nil, errors.New("dispatcher is closed")
+		var t *counter.TrafficCounter
+		if c, ok := d.Counter.Load(sessionInbound.Tag); !ok {
+			t = counter.NewTrafficCounter()
+			d.Counter.Store(sessionInbound.Tag, t)
+		} else {
+			t = c.(*counter.TrafficCounter)
 		}
 
 		ts := t.GetCounter(user.Email)
@@ -297,14 +232,7 @@ func (d *DefaultDispatcher) getLink(ctx context.Context) (*transport.Link, *tran
 		}
 	}
 
-	return inboundLink, outboundLink, release, nil
-}
-
-func closeLinkPair(inbound, outbound *transport.Link) {
-	common.Close(outbound.Writer)
-	common.Close(inbound.Writer)
-	common.Interrupt(outbound.Reader)
-	common.Interrupt(inbound.Reader)
+	return inboundLink, outboundLink, limit, nil
 }
 
 func (d *DefaultDispatcher) shouldOverride(ctx context.Context, result SniffResult, request session.SniffingRequest, destination net.Destination) bool {
@@ -360,18 +288,14 @@ func (d *DefaultDispatcher) Dispatch(ctx context.Context, destination net.Destin
 		ctx = session.ContextWithContent(ctx, content)
 	}
 	sniffingRequest := content.SniffingRequest
-	inbound, outbound, release, err := d.getLink(ctx)
+	inbound, outbound, _, err := d.getLink(ctx)
 	if err != nil {
 		return nil, err
 	}
 	if !sniffingRequest.Enabled {
-		go func() {
-			defer release()
-			d.routedDispatch(ctx, outbound, destination)
-		}()
+		go d.routedDispatch(ctx, outbound, destination)
 	} else {
 		go func() {
-			defer release()
 			cReader := &cachedReader{
 				reader: outbound.Reader.(*pipe.Reader),
 			}
@@ -449,17 +373,30 @@ func (d *DefaultDispatcher) DispatchLink(ctx context.Context, destination net.De
 			common.Interrupt(outbound.Reader)
 			return errors.New("Limited ", user.Email, " by conn or ip")
 		}
-		managedWriter := &ManagedWriter{writer: outbound.Writer}
+		var lm *LinkManager
+		if lmloaded, ok := d.LinkManagers.Load(user.Email); !ok {
+			lm = &LinkManager{
+				links: make(map[*ManagedWriter]buf.Reader),
+			}
+			d.LinkManagers.Store(user.Email, lm)
+		} else {
+			lm = lmloaded.(*LinkManager)
+		}
+		managedWriter := &ManagedWriter{
+			writer:  outbound.Writer,
+			manager: lm,
+		}
 		outbound.Writer = managedWriter
 		if w != nil {
 			sessionInbound.CanSpliceCopy = 3
 			outbound.Writer = rate.NewRateLimitWriter(outbound.Writer, w)
 		}
-		t, ok := d.getTrafficCounter(sessionInbound.Tag)
-		if !ok {
-			common.Close(outbound.Writer)
-			common.Interrupt(outbound.Reader)
-			return errors.New("dispatcher is closed")
+		var t *counter.TrafficCounter
+		if c, ok := d.Counter.Load(sessionInbound.Tag); !ok {
+			t = counter.NewTrafficCounter()
+			d.Counter.Store(sessionInbound.Tag, t)
+		} else {
+			t = c.(*counter.TrafficCounter)
 		}
 
 		ts := t.GetCounter(user.Email)
@@ -468,12 +405,7 @@ func (d *DefaultDispatcher) DispatchLink(ctx context.Context, destination net.De
 			Reader:  &buf.TimeoutWrapperReader{Reader: outbound.Reader},
 			Counter: &ts.UpCounter,
 		}
-		if !d.trackLink(user.Email, managedWriter, outbound.Reader) {
-			common.Close(outbound.Writer)
-			common.Interrupt(outbound.Reader)
-			return errors.New("user links are closed")
-		}
-		defer managedWriter.manager.RemoveWriter(managedWriter)
+		lm.AddLink(managedWriter, outbound.Reader)
 		outbound.Writer = &dispatcher.SizeStatWriter{
 			Counter: downcounter,
 			Writer:  outbound.Writer,

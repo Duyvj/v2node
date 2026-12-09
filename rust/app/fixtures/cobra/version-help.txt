@@ -1,0 +1,7 @@
+Print version info
+
+Usage:
+  v2node version [flags]
+
+Flags:
+  -h, --help   help for version

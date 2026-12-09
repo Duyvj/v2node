@@ -1,0 +1,1 @@
+{"protocol":"trojan","listen_ip":"127.0.0.1","server_port":20006,"routes":[],"base_config":{"push_interval":5,"pull_interval":5,"device_online_min_traffic":0,"node_report_min_traffic":0},"tls":1,"tls_settings":{"server_name":"x.example.com","cert_mode":"weird"},"network":"tcp","network_settings":{}}

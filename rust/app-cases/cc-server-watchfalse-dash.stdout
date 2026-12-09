@@ -1,0 +1,5 @@
+--config	config file path
+-c	config file path
+--help	help for server
+-h	help for server
+:4

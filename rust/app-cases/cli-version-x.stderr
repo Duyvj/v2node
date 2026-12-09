@@ -1,0 +1,8 @@
+Error: unknown shorthand flag: 'x' in -x
+Usage:
+  v2node version [flags]
+
+Flags:
+  -h, --help   help for version
+
+time="[..]" level=error msg="Execute command failed" err="unknown shorthand flag: 'x' in -x"

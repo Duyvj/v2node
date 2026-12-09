@@ -1,0 +1,155 @@
+{
+  "custom": {
+    "dns": {
+      "nameServer": [
+        {
+          "address": {
+            "network": "UDP",
+            "address": {
+              "domain": "localhost"
+            }
+          },
+          "policyID": 1
+        }
+      ],
+      "queryStrategy": "USE_IP4"
+    },
+    "outbounds": [
+      {
+        "tag": "Default",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig",
+          "value": "EhAqA3RjcDIJQASyAQQQASAE"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.freedom.Config"
+        }
+      },
+      {
+        "tag": "block",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.blackhole.Config"
+        }
+      },
+      {
+        "tag": "dns_out",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.dns.Config",
+          "value": "GgA="
+        }
+      }
+    ],
+    "router": {
+      "rule": [
+        {
+          "tag": "dns_out",
+          "portList": {
+            "range": [
+              {
+                "From": 53,
+                "To": 53
+              }
+            ]
+          },
+          "networks": [
+            "UDP"
+          ]
+        }
+      ]
+    }
+  },
+  "inbound": {
+    "tag": "[http://panel]-shadowsocks:50",
+    "receiverSettings": {
+      "type": "xray.app.proxyman.ReceiverConfig",
+      "value": "CgoKCAinnAEQp5wBEgYKBAAAAAAavgISqwISowIKInhyYXkudHJhbnNwb3J0LmludGVybmV0LnRjcC5Db25maWcS/AES9wEKK3hyYXkudHJhbnNwb3J0LmludGVybmV0LmhlYWRlcnMuaHR0cC5Db25maWcSxwEKHBoBLyIXCgRIb3N0Eg9jZG4uZXhhbXBsZS5jb20SpgEaNAoMQ29udGVudC1UeXBlEhhhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0SCnZpZGVvL21wZWcaHAoRVHJhbnNmZXItRW5jb2RpbmcSB2NodW5rZWQaGAoKQ29ubmVjdGlvbhIKa2VlcC1hbGl2ZRoSCgZQcmFnbWESCG5vLWNhY2hlGiIKDUNhY2hlLUNvbnRyb2wSB3ByaXZhdGUSCG5vLWNhY2hlGAEaA3RjcCoDdGNwMgk4AbIBBBABIAQyEwgBEgRodHRwEgN0bHMSBHF1aWM="
+    },
+    "proxySettings": {
+      "type": "xray.proxy.shadowsocks_2022.MultiUserServerConfig",
+      "value": "ChcyMDIyLWJsYWtlMy1hZXMtMTI4LWdjbRIYTVRJek5EVTJOemc1TURFeU16UTFOZz09GkMaQQojeHJheS5wcm94eS5zaGFkb3dzb2Nrc18yMDIyLkFjY291bnQSGgoYU3d4YmJUQjZzdk12dzdqTW5raUtJUT09IgEC"
+    }
+  },
+  "node_info": {
+    "Id": 50,
+    "Type": "shadowsocks",
+    "Security": 0,
+    "PushInterval": 60000000000,
+    "PullInterval": 60000000000,
+    "Tag": "[http://panel]-shadowsocks:50",
+    "Common": {
+      "protocol": "shadowsocks",
+      "listen_ip": "0.0.0.0",
+      "server_port": 20007,
+      "routes": [],
+      "base_config": {
+        "push_interval": "60",
+        "pull_interval": 60,
+        "device_online_min_traffic": 100,
+        "node_report_min_traffic": 10
+      },
+      "tls": 0,
+      "tls_settings": {
+        "server_name": "",
+        "server_names": null,
+        "dest": "",
+        "server_port": "",
+        "short_id": "",
+        "short_ids": null,
+        "private_key": "",
+        "mldsa65Seed": "",
+        "xver": "0",
+        "cert_mode": "",
+        "cert_file": "",
+        "key_file": "",
+        "tls_cert": "",
+        "tls_key": "",
+        "provider": "",
+        "dns_env": "",
+        "reject_unknown_sni": ""
+      },
+      "CertInfo": {
+        "CertMode": "",
+        "CertFile": "/etc/v2node/shadowsocks50.cer",
+        "KeyFile": "/etc/v2node/shadowsocks50.key",
+        "TlsCert": "",
+        "TlsKey": "",
+        "Email": "node@v2board.com",
+        "CertDomain": "",
+        "DNSEnv": {},
+        "Provider": "",
+        "RejectUnknownSni": false
+      },
+      "network": "",
+      "network_settings": {
+        "acceptProxyProtocol": true,
+        "path": "",
+        "Host": "cdn.example.com"
+      },
+      "trusted_x_forwarded_for": null,
+      "encryption": "",
+      "encryption_settings": {
+        "mode": "",
+        "ticket": "",
+        "server_padding": "",
+        "private_key": ""
+      },
+      "server_name": "",
+      "flow": "",
+      "cipher": "2022-blake3-aes-128-gcm",
+      "server_key": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
+      "congestion_control": "",
+      "zero_rtt_handshake": false,
+      "up_mbps": 0,
+      "down_mbps": 0,
+      "obfs": "",
+      "obfs_password": "",
+      "ignore_client_bandwidth": false
+    }
+  }
+}

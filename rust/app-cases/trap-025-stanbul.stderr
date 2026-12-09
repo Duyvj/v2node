@@ -1,0 +1,3 @@
+Error: unknown command "İstanbul" for "v2node"
+Run 'v2node --help' for usage.
+time="[..]" level=error msg="Execute command failed" err="unknown command \"İstanbul\" for \"v2node\""

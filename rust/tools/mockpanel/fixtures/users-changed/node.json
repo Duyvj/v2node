@@ -1,0 +1,1 @@
+{"protocol":"vless","listen_ip":"127.0.0.1","server_port":20001,"routes":[],"base_config":{"push_interval":5,"pull_interval":5,"device_online_min_traffic":0,"node_report_min_traffic":0},"tls":0,"tls_settings":{},"network":"tcp","network_settings":{},"encryption":"","flow":""}

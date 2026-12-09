@@ -1,0 +1,5 @@
+bin.name = "v2node"
+args = ["__complete", "héllo wörld"]
+env.add.COBRA_COMPLETION_DESCRIPTIONS = "0"
+status.code = 0
+fs.sandbox = true

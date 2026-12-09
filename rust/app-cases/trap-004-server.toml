@@ -1,0 +1,5 @@
+bin.name = "v2node"
+args = ["server", "-c", "missing-input.txt", "-w=false"]
+status.code = 0
+fs.sandbox = true
+fs.base = "trap-004-server.in"

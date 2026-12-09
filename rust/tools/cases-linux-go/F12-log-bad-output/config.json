@@ -1,0 +1,4 @@
+{
+  "Log": { "Level": "debug", "Output": "/nonexistent/dir/v2node.log", "Access": "none" },
+  "Nodes": [ { "ApiHost": "http://127.0.0.1:18080", "NodeID": 50, "ApiKey": "test-token-123", "Timeout": 5 } ]
+}

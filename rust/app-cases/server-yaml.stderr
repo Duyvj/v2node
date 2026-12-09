@@ -1,0 +1,2 @@
+level=error msg=Get "http://127.0.0.1:9/api/v2/server/config?node_id=8&node_type=v2node&token=k": dial tcp 127.0.0.1:9: connect: connection refused
+level=error msg=Get node info failed err=Get "http://127.0.0.1:9/api/v2/server/config?node_id=8&node_type=v2node&token=k": dial tcp 127.0.0.1:9: connect: connection refused

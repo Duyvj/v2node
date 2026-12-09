@@ -1,0 +1,387 @@
+{
+  "custom": {
+    "dns": {
+      "nameServer": [
+        {
+          "address": {
+            "network": "UDP",
+            "address": {
+              "domain": "localhost"
+            }
+          },
+          "policyID": 1
+        },
+        {
+          "address": {
+            "network": "UDP",
+            "address": {
+              "ip": "CAgICA=="
+            }
+          },
+          "skipFallback": true,
+          "domain": [
+            {
+              "custom": {
+                "type": "Domain",
+                "value": "netflix.com"
+              }
+            }
+          ],
+          "policyID": 2
+        },
+        {
+          "address": {
+            "network": "UDP",
+            "address": {
+              "ip": "AQEBAQ=="
+            }
+          },
+          "policyID": 1
+        }
+      ],
+      "queryStrategy": "USE_IP4"
+    },
+    "outbounds": [
+      {
+        "tag": "Default",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig",
+          "value": "EhAqA3RjcDIJQASyAQQQASAE"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.freedom.Config"
+        }
+      },
+      {
+        "tag": "block",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.blackhole.Config"
+        }
+      },
+      {
+        "tag": "dns_out",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.dns.Config",
+          "value": "GgA="
+        }
+      },
+      {
+        "tag": "wg_out",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig",
+          "value": "EgQyAkAC"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.freedom.Config",
+          "value": "CAI="
+        }
+      },
+      {
+        "tag": "direct2",
+        "senderSettings": {
+          "type": "xray.app.proxyman.SenderConfig"
+        },
+        "proxySettings": {
+          "type": "xray.proxy.freedom.Config"
+        }
+      }
+    ],
+    "router": {
+      "rule": [
+        {
+          "tag": "dns_out",
+          "portList": {
+            "range": [
+              {
+                "From": 53,
+                "To": 53
+              }
+            ]
+          },
+          "networks": [
+            "UDP"
+          ]
+        },
+        {
+          "tag": "block",
+          "domain": [
+            {
+              "custom": {
+                "value": "example.org"
+              }
+            },
+            {
+              "custom": {
+                "type": "Domain",
+                "value": "ads.com"
+              }
+            }
+          ],
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        },
+        {
+          "tag": "block",
+          "ip": [
+            {
+              "custom": {
+                "cidr": {
+                  "ip": "CgAAAA==",
+                  "prefix": 8
+                }
+              }
+            }
+          ],
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        },
+        {
+          "tag": "block",
+          "portList": {
+            "range": [
+              {
+                "From": 25,
+                "To": 25
+              },
+              {
+                "From": 465,
+                "To": 465
+              }
+            ]
+          },
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        },
+        {
+          "tag": "block",
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ],
+          "protocol": [
+            "bittorrent"
+          ]
+        },
+        {
+          "tag": "wg_out",
+          "domain": [
+            {
+              "custom": {
+                "value": "openai.com"
+              }
+            }
+          ],
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        },
+        {
+          "tag": "wg_out",
+          "ip": [
+            {
+              "custom": {
+                "cidr": {
+                  "ip": "AQIDAA==",
+                  "prefix": 24
+                }
+              }
+            }
+          ],
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        },
+        {
+          "tag": "direct2",
+          "networks": [
+            "TCP",
+            "UDP"
+          ],
+          "inboundTag": [
+            "[http://panel]-vmess:50"
+          ]
+        }
+      ]
+    }
+  },
+  "inbound": {
+    "tag": "[http://panel]-vmess:50",
+    "receiverSettings": {
+      "type": "xray.app.proxyman.ReceiverConfig",
+      "value": "CgoKCAiinAEQopwBEgYKBAAAAAAaRRI9EjUKLHhyYXkudHJhbnNwb3J0LmludGVybmV0LmdycGMuZW5jb2RpbmcuQ29uZmlnEgUSA3N2YxoEZ3JwYyoEZ3JwYzITCAESBGh0dHASA3RscxIEcXVpYw=="
+    },
+    "proxySettings": {
+      "type": "xray.proxy.vmess.inbound.Config"
+    }
+  },
+  "node_info": {
+    "Id": 50,
+    "Type": "vmess",
+    "Security": 0,
+    "PushInterval": 60000000000,
+    "PullInterval": 60000000000,
+    "Tag": "[http://panel]-vmess:50",
+    "Common": {
+      "protocol": "vmess",
+      "listen_ip": "0.0.0.0",
+      "server_port": 20002,
+      "routes": [
+        {
+          "id": 1,
+          "match": [
+            "example.org",
+            "domain:ads.com"
+          ],
+          "action": "block",
+          "action_value": null
+        },
+        {
+          "id": 2,
+          "match": [
+            "10.0.0.0/8"
+          ],
+          "action": "block_ip",
+          "action_value": null
+        },
+        {
+          "id": 3,
+          "match": [
+            "25",
+            "465"
+          ],
+          "action": "block_port",
+          "action_value": null
+        },
+        {
+          "id": 4,
+          "match": [
+            "bittorrent"
+          ],
+          "action": "protocol",
+          "action_value": null
+        },
+        {
+          "id": 5,
+          "match": [
+            "domain:netflix.com"
+          ],
+          "action": "dns",
+          "action_value": "8.8.8.8"
+        },
+        {
+          "id": 6,
+          "match": [],
+          "action": "dns",
+          "action_value": "1.1.1.1"
+        },
+        {
+          "id": 7,
+          "match": [
+            "openai.com"
+          ],
+          "action": "route",
+          "action_value": "{\"tag\":\"wg_out\",\"protocol\":\"freedom\",\"settings\":{\"domainStrategy\":\"UseIPv4\"}}"
+        },
+        {
+          "id": 8,
+          "match": [
+            "1.2.3.0/24"
+          ],
+          "action": "route_ip",
+          "action_value": "{\"tag\":\"wg_out\",\"protocol\":\"freedom\"}"
+        },
+        {
+          "id": 9,
+          "match": [],
+          "action": "default_out",
+          "action_value": "{\"tag\":\"direct2\",\"protocol\":\"freedom\"}"
+        },
+        {
+          "id": 10,
+          "match": [
+            "x"
+          ],
+          "action": "unknown_action",
+          "action_value": null
+        },
+        {
+          "id": 11,
+          "match": [
+            "y"
+          ],
+          "action": "route",
+          "action_value": "not json"
+        }
+      ],
+      "base_config": {
+        "push_interval": "60",
+        "pull_interval": 60,
+        "device_online_min_traffic": 100,
+        "node_report_min_traffic": 10
+      },
+      "tls": 0,
+      "tls_settings": {
+        "server_name": "",
+        "server_names": null,
+        "dest": "",
+        "server_port": "",
+        "short_id": "",
+        "short_ids": null,
+        "private_key": "",
+        "mldsa65Seed": "",
+        "xver": "0",
+        "cert_mode": "",
+        "cert_file": "",
+        "key_file": "",
+        "tls_cert": "",
+        "tls_key": "",
+        "provider": "",
+        "dns_env": "",
+        "reject_unknown_sni": ""
+      },
+      "CertInfo": {
+        "CertMode": "",
+        "CertFile": "/etc/v2node/vmess50.cer",
+        "KeyFile": "/etc/v2node/vmess50.key",
+        "TlsCert": "",
+        "TlsKey": "",
+        "Email": "node@v2board.com",
+        "CertDomain": "",
+        "DNSEnv": {},
+        "Provider": "",
+        "RejectUnknownSni": false
+      },
+      "network": "grpc",
+      "network_settings": {
+        "serviceName": "svc"
+      },
+      "trusted_x_forwarded_for": null,
+      "encryption": "",
+      "encryption_settings": {
+        "mode": "",
+        "ticket": "",
+        "server_padding": "",
+        "private_key": ""
+      },
+      "server_name": "",
+      "flow": "",
+      "cipher": "",
+      "server_key": "",
+      "congestion_control": "",
+      "zero_rtt_handshake": false,
+      "up_mbps": 0,
+      "down_mbps": 0,
+      "obfs": "",
+      "obfs_password": "",
+      "ignore_client_bandwidth": false
+    }
+  }
+}

@@ -1,0 +1,2 @@
+[Debug] [Error] Error while parsing flags from args [--unknown]: unknown flag: --unknown
+Completion ended with directive: ShellCompDirectiveDefault

@@ -1,0 +1,14 @@
+level=info msg=Got nodes info from server
+2026/12/09 11:17:40.379669 [Debug] app/log: Logger started
+2026/12/09 11:17:40.379686 [Info] app/dns: DNS: created localhost client
+level=info msg=Xray Core Version: 26.10.31
+2026/12/09 11:17:40.381172 [Warning] core: Xray 26.10.31 started
+2026/12/09 11:17:40.382081 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:20001
+2026/12/09 11:17:40.382187 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:20001
+level=info msg=Added 3 new users tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start monitor node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Start report node status tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=Nodes started
+level=debug msg=Node info no change tag=[http://127.0.0.1:18080]-vless:50
+level=debug msg=User list no change tag=[http://127.0.0.1:18080]-vless:50
+level=info msg=收到退出信号，正在关闭程序...

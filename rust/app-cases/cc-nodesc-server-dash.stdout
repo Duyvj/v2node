@@ -1,0 +1,7 @@
+--config
+-c
+--help
+-h
+--watch
+-w
+:4

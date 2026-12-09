@@ -1,0 +1,11 @@
+Error: requires at least 1 arg(s), only received 0
+Usage:
+  v2node __complete [command-line]
+
+Aliases:
+  __complete, __completeNoDesc
+
+Flags:
+  -h, --help   help for __complete
+
+time="[..]" level=error msg="Execute command failed" err="requires at least 1 arg(s), only received 0"
