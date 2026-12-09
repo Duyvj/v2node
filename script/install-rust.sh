@@ -50,20 +50,28 @@ rollback() {
 if [ "${1:-}" = rollback ]; then rollback "${2:-}"; exit 0; fi
 
 case "$(uname -m)" in
-    x86_64|amd64) ;;
-    *) die "bản Rust hiện chỉ có cho Linux x86_64 (máy này: $(uname -m))" ;;
+    x86_64|amd64|x64) ARCH=64 ;;
+    aarch64|arm64) ARCH=arm64-v8a ;;
+    *) die "bản Rust hiện chỉ có cho Linux x86_64 và arm64 (máy này: $(uname -m))" ;;
 esac
 command -v curl >/dev/null || die "cần curl"
 command -v sha256sum >/dev/null || die "cần sha256sum"
+if ! command -v unzip >/dev/null; then
+    (apt-get install -y unzip || yum install -y unzip || apk add unzip) >/dev/null 2>&1
+    command -v unzip >/dev/null || die "cần unzip"
+fi
 
 info "tải $REPO@$TAG"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 BASE="https://github.com/$REPO/releases/download/$TAG"
-for f in v2node v2node-core SHA256SUMS; do
+ZIP="v2node-linux-$ARCH.zip"
+for f in "$ZIP" "$ZIP.dgst"; do
     curl -fsSL --retry 3 -o "$TMP/$f" "$BASE/$f" || die "tải $f thất bại"
 done
-(cd "$TMP" && sed -i 's/\r$//' SHA256SUMS && sha256sum -c --quiet SHA256SUMS) || die "checksum sai, không cài"
+WANT=$(sed -n 's/^SHA2-256= *//p' "$TMP/$ZIP.dgst" | tr -d '\r ')
+[ -n "$WANT" ] && [ "$WANT" = "$(sha256sum "$TMP/$ZIP" | cut -d' ' -f1)" ] || die "checksum sai, không cài"
+unzip -q -o "$TMP/$ZIP" v2node v2node-core -d "$TMP" || die "giải nén thất bại"
 chmod 755 "$TMP/v2node" "$TMP/v2node-core"
 "$TMP/v2node" version >/dev/null 2>&1 || die "file tải về không chạy được trên máy này"
 

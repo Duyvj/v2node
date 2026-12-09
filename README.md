@@ -16,19 +16,21 @@ Mọi chức năng, khóa config, lệnh và request gửi panel giống bản g
 
 ## Thay v2node đang chạy bằng bản Rust (1 lệnh)
 
-Chạy bằng root trên VPS đã cài v2node (Linux x86_64):
+Chạy bằng root trên VPS đã cài v2node (Linux x86_64 hoặc arm64):
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/install-rust.sh)
 ```
 
 Script sẽ:
-1. Tải `v2node` + `v2node-core` từ Release `v1.0.0`, kiểm tra checksum.
+1. Tải gói `v2node-linux-<kiến trúc>.zip` của Release `v1.0.0` (x86_64 hoặc arm64), kiểm tra checksum.
 2. Sao lưu bản đang chạy vào `/root/v2node-backups/<thời gian>/`.
 3. Cài bản Rust vào thư mục cũ (`/usr/local/v2node/`), khởi động lại dịch vụ. Config `/etc/v2node/config.json` và file dịch vụ giữ nguyên.
 4. Theo dõi 30 giây. Dịch vụ chết, bị khởi động lại, hoặc log báo lỗi khởi động thì **tự quay lại bản cũ**.
 
 Không cài nếu v2node cũ đang không chạy (sửa bản cũ trước). Máy đã chạy đúng bản này thì không làm gì.
+
+Node đã cài bằng script cũ của repo này cũng cập nhật được như trước: `v2node update` (tải bản Latest, gói `v2node-linux-64.zip` / `v2node-linux-arm64-v8a.zip` gồm cả `v2node` và `v2node-core`).
 
 Quay lại bản cũ bất cứ lúc nào:
 
