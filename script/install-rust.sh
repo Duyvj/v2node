@@ -92,18 +92,22 @@ systemctl cat v2node > "$B/v2node.service" 2>/dev/null
 info "đã sao lưu bản cũ vào $B ($(head -1 "$B/VERSION"))"
 
 info "cài bản Rust"
-RESTARTS0=$(systemctl show -p NRestarts --value v2node)
 SINCE=$(date '+%Y-%m-%d %H:%M:%S')
 install -m 755 "$TMP/v2node-core" "$DIR/v2node-core"
 install -m 755 "$TMP/v2node" "$DIR/v2node"
 systemctl restart v2node
+# A manual restart resets NRestarts, so watch the main PID instead: a crash and
+# automatic restart (or a stop) changes it.
+PID0=$(systemctl show -p MainPID --value v2node)
 
 info "kiểm tra trong ${WAIT}s"
 ok=1; why=""
+[ "${PID0:-0}" != 0 ] || { ok=0; why="dịch vụ không chạy"; }
 for _ in $(seq "$WAIT"); do
+    [ $ok = 1 ] || break
     sleep 1
     if ! systemctl is-active -q v2node; then ok=0; why="dịch vụ không chạy"; break; fi
-    if [ "$(systemctl show -p NRestarts --value v2node)" != "$RESTARTS0" ]; then ok=0; why="dịch vụ bị khởi động lại"; break; fi
+    if [ "$(systemctl show -p MainPID --value v2node)" != "$PID0" ]; then ok=0; why="dịch vụ bị khởi động lại"; break; fi
 done
 if [ $ok = 1 ]; then
     if ! pgrep -x v2node-core >/dev/null; then ok=0; why="v2node-core không chạy"; fi
