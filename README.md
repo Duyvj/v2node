@@ -14,19 +14,27 @@ Hai chương trình nói chuyện qua Unix socket nội bộ. Vẫn chỉ một 
 
 Mọi chức năng, khóa config, lệnh và request gửi panel giống bản gốc; bằng chứng nằm trong `rust/` (`DECISIONS.md`, `HANDOFF.md`, bộ mẫu ghi từ bản Go trong `rust/tools/cases-linux-go/`).
 
-## Cài lên node đang chạy v2node (Linux x86_64)
+## Thay v2node đang chạy bằng bản Rust (1 lệnh)
 
-Tải `v2node` và `v2node-core` ở mục Releases, rồi:
+Chạy bằng root trên VPS đã cài v2node (Linux x86_64):
 
 ```bash
-mkdir -p /root/v2node-backup && cp -a /usr/local/v2node /etc/v2node /etc/systemd/system/v2node.service /root/v2node-backup/
-install -m 755 v2node v2node-core /usr/local/v2node/
-systemctl restart v2node
+bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/install-rust.sh)
 ```
 
-Quay lại bản cũ: `cp -a /root/v2node-backup/v2node/v2node /usr/local/v2node/v2node && rm -f /usr/local/v2node/v2node-core && systemctl restart v2node`.
+Script sẽ:
+1. Tải `v2node` + `v2node-core` từ Release `rust-trial`, kiểm tra checksum.
+2. Sao lưu bản đang chạy vào `/root/v2node-backups/<thời gian>/`.
+3. Cài bản Rust vào thư mục cũ (`/usr/local/v2node/`), khởi động lại dịch vụ. Config `/etc/v2node/config.json` và file dịch vụ giữ nguyên.
+4. Theo dõi 30 giây. Dịch vụ chết, bị khởi động lại, hoặc log báo lỗi khởi động thì **tự quay lại bản cũ**.
 
-Config vẫn ở `/etc/v2node/config.json`, như bản gốc.
+Không cài nếu v2node cũ đang không chạy (sửa bản cũ trước). Máy đã chạy đúng bản này thì không làm gì.
+
+Quay lại bản cũ bất cứ lúc nào:
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/install-rust.sh) rollback
+```
 
 ## Build
 
