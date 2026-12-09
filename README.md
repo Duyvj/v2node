@@ -23,7 +23,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/insta
 ```
 
 Script sẽ:
-1. Tải `v2node` + `v2node-core` từ Release `rust-trial`, kiểm tra checksum.
+1. Tải `v2node` + `v2node-core` từ Release `v1.0.0`, kiểm tra checksum.
 2. Sao lưu bản đang chạy vào `/root/v2node-backups/<thời gian>/`.
 3. Cài bản Rust vào thư mục cũ (`/usr/local/v2node/`), khởi động lại dịch vụ. Config `/etc/v2node/config.json` và file dịch vụ giữ nguyên.
 4. Theo dõi 30 giây. Dịch vụ chết, bị khởi động lại, hoặc log báo lỗi khởi động thì **tự quay lại bản cũ**.

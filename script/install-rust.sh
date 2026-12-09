@@ -6,11 +6,11 @@
 #
 # Keeps /etc/v2node/config.json and the systemd unit as they are. Backs up the old
 # binary first; if the new one does not come up healthy, puts the old one back.
-# Env: V2NODE_RUST_TAG (release tag, default rust-trial), V2NODE_RUST_REPO (default Duyvj/v2node).
+# Env: V2NODE_RUST_TAG (release tag, default v1.0.0), V2NODE_RUST_REPO (default Duyvj/v2node).
 set -u
 
 REPO="${V2NODE_RUST_REPO:-Duyvj/v2node}"
-TAG="${V2NODE_RUST_TAG:-rust-trial}"
+TAG="${V2NODE_RUST_TAG:-v1.0.0}"
 BACKUP_ROOT=/root/v2node-backups
 WAIT=30
 
