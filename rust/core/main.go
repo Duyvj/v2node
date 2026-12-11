@@ -36,6 +36,8 @@ type NodeRaw struct {
 	Body    []byte `json:"body"`
 	APIHost string `json:"api_host"`
 	NodeID  int    `json:"node_id"`
+	// DisableSniffing is the v1.0.1 per-node option (not in the original).
+	DisableSniffing bool `json:"disable_sniffing,omitempty"`
 }
 
 type Req struct {
@@ -78,6 +80,7 @@ func info(n *NodeRaw) *panel.NodeInfo {
 		// The control plane only sends bodies the original decoded.
 		log.Panicf("rebuild node info: %s", err)
 	}
+	i.DisableSniffing = n.DisableSniffing
 	return i
 }
 

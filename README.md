@@ -23,7 +23,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/insta
 ```
 
 Script sẽ:
-1. Tải gói `v2node-linux-<kiến trúc>.zip` của Release `v1.0.0` (x86_64 hoặc arm64), kiểm tra checksum.
+1. Tải gói `v2node-linux-<kiến trúc>.zip` của Release mới nhất (`v1.0.1`) (x86_64 hoặc arm64), kiểm tra checksum.
 2. Sao lưu bản đang chạy vào `/root/v2node-backups/<thời gian>/`.
 3. Cài bản Rust vào thư mục cũ (`/usr/local/v2node/`), khởi động lại dịch vụ. Config `/etc/v2node/config.json` và file dịch vụ giữ nguyên.
 4. Theo dõi 30 giây. Dịch vụ chết, bị khởi động lại, hoặc log báo lỗi khởi động thì **tự quay lại bản cũ**.
@@ -37,6 +37,18 @@ Quay lại bản cũ bất cứ lúc nào:
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/Duyvj/v2node/main/script/install-rust.sh) rollback
 ```
+
+## Tùy chọn thêm (không có ở bản gốc)
+
+`DisableSniffing` (từ v1.0.1): tắt sniffing (http/tls/quic) của inbound cho từng node. Mặc định `false`, giống bản gốc.
+
+```json
+"Nodes": [
+  { "ApiHost": "https://panel.example.com", "NodeID": 1, "ApiKey": "...", "Timeout": 15, "DisableSniffing": true }
+]
+```
+
+Khi tắt, xray không đọc tên miền từ gói tin đầu nữa: tiết kiệm CPU một chút, nhưng các luật chặn/định tuyến theo tên miền trên panel chỉ áp dụng khi client gửi tên miền (không áp dụng cho kết nối client đã tự phân giải ra IP).
 
 ## Build
 

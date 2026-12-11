@@ -30,6 +30,8 @@ pub struct NodeConfig {
     pub key: String,
     pub timeout: i64,
     pub retry_count: Option<i64>,
+    /// `DisableSniffing`: v1.0.1 addition, not in the original (sniffing is always on there).
+    pub disable_sniffing: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]

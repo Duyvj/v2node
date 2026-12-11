@@ -62,8 +62,13 @@ fn base64(data: &[u8]) -> String {
     out
 }
 
-pub fn node_raw(n: &NodeInfo, api_host: &str) -> Value {
-    json!({"body": base64(&n.raw), "api_host": api_host, "node_id": n.id})
+/// `disable_sniffing` is a v1.0.1 addition (not in the original): sent only when set.
+pub fn node_raw(n: &NodeInfo, conf: &crate::conf::NodeConfig) -> Value {
+    let mut v = json!({"body": base64(&n.raw), "api_host": conf.api_host, "node_id": n.id});
+    if conf.disable_sniffing {
+        v["disable_sniffing"] = json!(true);
+    }
+    v
 }
 
 fn users_json(users: &[UserInfo]) -> Value {
@@ -183,11 +188,11 @@ impl Core {
     pub async fn start(
         &self,
         c: &crate::conf::Conf,
-        infos: &[(Option<&NodeInfo>, &str)],
+        infos: &[(Option<&NodeInfo>, &crate::conf::NodeConfig)],
     ) -> Result<(), String> {
         let nodes: Vec<Value> = infos
             .iter()
-            .map(|(n, host)| n.map_or(Value::Null, |n| node_raw(n, host)))
+            .map(|(n, conf)| n.map_or(Value::Null, |n| node_raw(n, conf)))
             .collect();
         let r = self
             .call(

@@ -396,7 +396,7 @@ impl Controller {
             Ok(a) => a.unwrap_or_default(),
         };
         let tag = node.tag.clone();
-        let raw = core::node_raw(&node, &self.conf.api_host);
+        let raw = core::node_raw(&node, &self.conf);
         core.limiter_add(&node.typ, &tag, &users, &alive).await;
         let shared = Arc::new(Shared {
             core: core.clone(),
@@ -532,10 +532,10 @@ impl Nodes {
         Ok(Nodes { controllers })
     }
 
-    fn infos(&self) -> Vec<(Option<&NodeInfo>, &str)> {
+    fn infos(&self) -> Vec<(Option<&NodeInfo>, &NodeConfig)> {
         self.controllers
             .iter()
-            .map(|c| (c.info.as_ref(), c.conf.api_host.as_str()))
+            .map(|c| (c.info.as_ref(), &c.conf))
             .collect()
     }
 

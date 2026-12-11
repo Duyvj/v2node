@@ -86,6 +86,29 @@ fn decode_int(name: &str, v: &Value, out: &mut i64) -> Result<(), String> {
     Ok(())
 }
 
+/// mapstructure's weak `bool` decoding (v1.0.1 `DisableSniffing`).
+fn decode_bool(name: &str, v: &Value, out: &mut bool) -> Result<(), String> {
+    *out = match v {
+        Value::Null => return Ok(()),
+        Value::Bool(b) => *b,
+        Value::Int(i, _) => *i != 0,
+        Value::Uint(u) => *u != 0,
+        Value::Float(f) => *f != 0.0,
+        Value::Str(s) => match s.as_str() {
+            "" => false,
+            "1" | "t" | "T" | "true" | "TRUE" | "True" => true,
+            "0" | "f" | "F" | "false" | "FALSE" | "False" => false,
+            _ => {
+                return Err(format!(
+                    "cannot parse '{name}' as bool: strconv.ParseBool: parsing \"{s}\": invalid syntax"
+                ));
+            }
+        },
+        _ => return Err(unconvertible(name, "bool", v)),
+    };
+    Ok(())
+}
+
 /// `decodeStruct`: the struct's map, or the "expected a map or struct" error.
 type Fields = [(String, Value)];
 
@@ -150,6 +173,13 @@ fn decode_node(name: &str, v: &Value, out: &mut NodeConfig) -> Result<(), Vec<St
             out.retry_count = Some(n);
         }
         push(r);
+    }
+    if let Some(fv) = field(m, "DisableSniffing") {
+        push(decode_bool(
+            &join(name, "DisableSniffing"),
+            fv,
+            &mut out.disable_sniffing,
+        ));
     }
     if errs.is_empty() { Ok(()) } else { Err(errs) }
 }

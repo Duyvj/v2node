@@ -29,6 +29,8 @@ type NodeInfo struct {
 	PullInterval time.Duration
 	Tag          string
 	Common       *CommonNode
+	// DisableSniffing comes from the node's local config (v1.0.1), not from the panel.
+	DisableSniffing bool
 }
 
 type CommonNode struct {
