@@ -1,0 +1,21 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    { "listen": "127.0.0.1", "port": 21080, "protocol": "socks", "settings": { "udp": false } }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "127.0.0.1",
+            "port": 20001,
+            "users": [ { "id": "22222222-2222-4222-8222-222222222222", "encryption": "none" } ]
+          }
+        ]
+      },
+      "streamSettings": { "network": "tcp" }
+    }
+  ]
+}

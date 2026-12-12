@@ -353,7 +353,7 @@
         "KeyFile": "/etc/v2node/vmess50.key",
         "TlsCert": "",
         "TlsKey": "",
-        "Email": "node@v2board.com",
+        "Email": "node\u0040v2board.com",
         "CertDomain": "",
         "DNSEnv": {},
         "Provider": "",

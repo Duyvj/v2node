@@ -1,6 +1,6 @@
 # mockpanel: fake V2board panel (ADR-003)
 
-Build: `go build -o mockpanel.exe .` (own module, does not touch the original).
+Build with `go build -o mockpanel .` on Linux, or `go build -o mockpanel.exe .` on Windows. This independent Go module is only used by optional test harnesses.
 
 Run: `mockpanel.exe -fixtures fixtures -scenario basic -log run/requests.jsonl`
 - Serves `/api/v2/server/config`, `/api/v1/server/UniProxy/{user,alivelist,push,alive}` from `fixtures/<scenario>/{node.json|node_<id>.json, users.json, alive.json}`.
@@ -23,8 +23,8 @@ Facts observed (the Rust port must match):
 - logrus lines go to stderr (`level=… msg=… tag=…`, no timestamp, no quotes); xray's own lines go to stdout.
 - Traffic byte counts are noise (normalize); key set and shape are compared.
 
-## Failure cases (`../record-cases.ps1 -Binary <exe> -Out <dir>`, Go results in `../cases-go/F*`)
-Quirks of the original that the port keeps (ADR-007):
+## Failure cases (`../record-cases.ps1 -Binary <exe> -Out <dir>`, Go results in `../cases-linux-go/F*`)
+Historical Go behavior (see ADR-032 for intentional retry changes in v1.2.1):
 - F1: panel answers 500 with empty body → not an HTTP error for resty; body is parsed → `Get node info failed err=decode node params error: unexpected end of JSON input`; process returns, **exit code 0**. No retry on 500.
 - F2: empty user list at start → `Run nodes failed err=start node controller [<ApiHost>-<NodeID>] error: add users error: not have any user`, exit 0.
 - F4: request slower than `Timeout` → resty retries (RetryCount 1 = 2 attempts, ~100 ms backoff), prints `YYYY/MM/DD HH:MM:SS.micro WARN RESTY … Attempt N` then `ERROR RESTY …` (resty logger, stderr) plus `level=error msg=<err>` from the OnError hook — and **no** `Get user list failed` line. The tick stops there (no alivelist). Next tick starts one interval after the failed one finished.
@@ -33,8 +33,8 @@ Quirks of the original that the port keeps (ADR-007):
 - F7: new node config → `level=error msg=Got new node info, reload`, Chinese reload messages, tasks stop (`level=warning msg=Task … stopped`), full restart: config fetched again with empty `If-None-Match`.
 - F8: config 500 on a tick → `Get node info failed err=decode node params error: … tag=…`; tick ends there.
 
-## Inbound / routing build (`go test ./core -run TestDumpInbounds`, results in `../cases-go/inbounds/`)
-`core/zz_dump_inbound_test.go` (test-only file added to the original) serves each `fixtures-nodes/*.json` as the panel config, parses it with the real client and records `NodeInfo`, `buildInbound` and `GetCustomConfig` (protojson). Noise: shadowsocks random default-user password; `GetCustomConfig` DNS query strategy depends on the machine having public IPv6; Windows paths for default cert files.
+## Inbound / routing build (`go test ./core -run TestDumpInbounds`, results in `../cases-linux-go/inbounds/`)
+In the historical Go checkout, `core/zz_dump_inbound_test.go` serves each `fixtures-nodes/*.json` as the panel config, parses it with the real client and records `NodeInfo`, `buildInbound` and `GetCustomConfig` (protojson). Noise: shadowsocks random default-user password; `GetCustomConfig` DNS query strategy depends on the machine having public IPv6; Windows paths for default cert files.
 
 ## CLI (`rust-anything app record`, cases in `rust/app-cases/`, inputs `../cli-inputs.jsonl`)
 Every failure path exits 0. Help/usage text is cobra's. viper errors are mapstructure's multi-line text. `server` with `Nodes: []` never exits (idle) — not a CLI case.

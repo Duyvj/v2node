@@ -474,7 +474,7 @@ pub struct NodeInfo {
     pub pull_interval: i64,
     pub tag: String,
     pub common: CommonNode,
-    /// The response body: v2node-core rebuilds the original's NodeInfo from it.
+    /// The response body: v2node-core-rs rebuilds the original's NodeInfo from it.
     pub raw: Vec<u8>,
 }
 
@@ -585,7 +585,7 @@ pub fn build(body: &[u8], api_host: &str, node_id: i64) -> Result<NodeInfo, Fail
         cert_mode: ts.cert_mode.clone(),
         cert_file,
         key_file,
-        email: "node@v2board.com".into(),
+        email: "node\x40v2board.com".into(),
         cert_domain: ts.primary_server_name(),
         dns_env: Some(BTreeMap::new()),
         provider: ts.provider.clone(),

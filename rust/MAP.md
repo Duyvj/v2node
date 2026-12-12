@@ -1,6 +1,10 @@
 # MAP: v2node → Rust
 
-Goal: Rust control plane + minimal Go data plane (`v2node-core`), drop-in for existing nodes. See [DECISIONS.md](DECISIONS.md).
+Original migration plan, retained for historical context. See [DECISIONS.md](DECISIONS.md).
+
+**Since v1.2.0 the data plane is Rust only (`v2node-core-rs`, ADR-027) and ACME is in Rust
+(ADR-026); the Go core is deleted. The table and index below are the original plan, kept as
+history: ADR-001/008/009/011/016 are superseded where they put work in Go.**
 
 ## ADR index
 - ADR-001 Rust control plane, Go data plane
@@ -17,9 +21,14 @@ Goal: Rust control plane + minimal Go data plane (`v2node-core`), drop-in for ex
 - ADR-012 Rust crates
 - ADR-013 Checkpoints
 - ADR-014 Port source: wyx2685/v2node
-- ADR-015 Trial on live trial node, backup + rollback
+- ADR-015 Trial on live node, backup + rollback
 - ADR-016 xray config building (inbound/custom/outbound/users) stays in Go
 - ADR-017 (proposed) Linux is the reference platform for recordings
+- ADR-018..025 v1.0-v1.1 (Rust core v2node-core-rs, hybrid routing, see DECISIONS.md)
+- ADR-026 ACME in Rust (http-01, dns-01 providers)
+- ADR-027 Single Rust core, Go core removed; `Core` key ignored
+
+- ADR-028..032 Certificate retries, deadlines, controller replacement and replay results (v1.2.1)
 
 ## Units (draft, refined after `rust-anything analyze --whole-app`)
 | Unit | Go source | Goes to | State |
@@ -33,14 +42,3 @@ Goal: Rust control plane + minimal Go data plane (`v2node-core`), drop-in for ex
 | core-control-api | new | Go side + Rust client | open |
 | data-plane | core/app/dispatcher, limiter/, common/rate, common/counter, core/core.go, core/user.go | stays Go (`v2node-core`) | n/a |
 | mock-panel + Go baselines | rust/tools/ | test tool | done on Windows 2026-12-09: runs F1–F8 (`cases-go/`), 15 node configs (`cases-go/inbounds/`), 57 CLI cases (`rust/app-cases/`, replay 57/57). Linux reference recorded 2026-12-09 in WSL2 (`rust/tools/wsl-record.sh`): `cases-linux-go/` F1–F9 (+ SIGTERM), `cases-linux-go/inbounds/` 15, `rust/app-cases/` 57 (replay 57/57). Windows `cases-go/` kept only as reference. |
-
-## Open questions (round 2)
-See the latest round in the conversation; answers become ADR-007+.
-
-## Skill check 2026-12-09 (`doctor`, `app replay`, `obligations --check`, `map --write`)
-- replay 57/57 on the original. PORT_MAP: 0/17 units ported (expected).
-- obligations: 56 block `app lift` (50 without case + 6 families). Split: Rust-owned (conf.New, cmd.Run, panel.New, node.New, NewController, file.IsExist, format.UserTag + their error paths) → cases come with checkpoints 2–4; stays in Go by ADR-001/008/016 (counter, rate, limiter, dispatcher, core.New, GetCustomConfig, lego ×3) → never lifted, user decides waivers at the end; dead code, used nowhere (common/crypt ×3, common/exec ×2, common/systime ×3) → open question.
-- doctor: skill file differs from CLI 5.2.0 and no MCP server registered in Claude Code (`rust-anything setup --agent claude` fixes both; awaiting user OK).
-
-## Out of scope
-- Rewriting xray-core / proxy protocols in Rust.

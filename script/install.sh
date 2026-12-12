@@ -289,9 +289,10 @@ install_v2node() {
         fi
     fi
 
-    unzip v2node-linux.zip
+    unzip v2node-linux.zip || exit 1
     rm v2node-linux.zip -f
-    chmod +x v2node
+    chmod +x v2node || exit 1
+    if [[ -f v2node-core-rs ]]; then chmod +x v2node-core-rs || exit 1; fi
     mkdir /etc/v2node/ -p
     cp geoip.dat /etc/v2node/
     cp geosite.dat /etc/v2node/
@@ -354,7 +355,7 @@ EOF
             echo -e "${green}已根据参数生成 /etc/v2node/config.json${plain}"
             first_install=false
         else
-            cp config.json /etc/v2node/
+            if [[ -f config.json ]]; then cp config.json /etc/v2node/; fi
             first_install=true
         fi
     else

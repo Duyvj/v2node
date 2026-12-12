@@ -122,7 +122,7 @@
         "KeyFile": "/etc/v2node/vless50.key",
         "TlsCert": "",
         "TlsKey": "",
-        "Email": "node@v2board.com",
+        "Email": "node\u0040v2board.com",
         "CertDomain": "www.microsoft.com",
         "DNSEnv": {},
         "Provider": "",

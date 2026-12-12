@@ -175,6 +175,11 @@ impl Client {
         }
     }
 
+    /// A new inbound needs the complete list even when the panel has not changed.
+    pub fn reset_user_etag(&self) {
+        set(&self.user_etag, String::new());
+    }
+
     /// `GetUserList`: `Ok(None)` is Go's nil slice (304 or an empty list).
     pub async fn get_user_list(&self, ctx: http::Ctx) -> Result<Option<Vec<UserInfo>>, Error> {
         let r = self

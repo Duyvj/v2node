@@ -142,6 +142,7 @@ async fn run_case(spec: &J, host: &str, addr: &str, rx: &mpsc::Receiver<String>)
         timeout: n["Timeout"].as_i64().unwrap_or(0),
         retry_count: n["RetryCount"].as_i64(),
         disable_sniffing: false,
+        core: String::new(),
     };
     let mut c = Client::new(&nc);
     let out = Arc::new(Mutex::new(String::new()));

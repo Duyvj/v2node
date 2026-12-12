@@ -181,6 +181,9 @@ fn decode_node(name: &str, v: &Value, out: &mut NodeConfig) -> Result<(), Vec<St
             &mut out.disable_sniffing,
         ));
     }
+    if let Some(fv) = field(m, "Core") {
+        push(decode_string(&join(name, "Core"), fv, &mut out.core));
+    }
     if errs.is_empty() { Ok(()) } else { Err(errs) }
 }
 

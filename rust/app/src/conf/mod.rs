@@ -32,6 +32,9 @@ pub struct NodeConfig {
     pub retry_count: Option<i64>,
     /// `DisableSniffing`: v1.0.1 addition, not in the original (sniffing is always on there).
     pub disable_sniffing: bool,
+    /// `Core`: v1.1.0 addition (`"shoes"` chose the Rust core). Since v1.2.0 every node is
+    /// served by `v2node-core-rs`; the value is still accepted and ignored (ADR-027).
+    pub core: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
